@@ -4,28 +4,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>
-    Projects — Harsh Pandey | Freelance Full Stack Developer & SaaS Builder
-  </title>
+  <title>Projects by Harsh Pandey, Full Stack Developer (Django, Next.js)</title>
   <meta name="description"
-    content="Explore Harsh Pandey's portfolio of production websites, SaaS platforms, custom ecommerce integrations, and business software deployed for live users." />
-  <link rel="canonical" href="https://lucifer01430.github.io/projects.html" />
+    content="Projects by Harsh Pandey, Full Stack Developer (Django, Next.js)" />
+  <link rel="canonical" href="https://lucifer01430.github.io/Portfolio/projects.html" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://lucifer01430.github.io/projects.html" />
-  <meta property="og:title" content="Projects — Harsh Pandey | Freelance Full Stack Developer & SaaS Builder" />
+  <meta property="og:url" content="https://lucifer01430.github.io/Portfolio/projects.html" />
+  <meta property="og:title" content="Projects by Harsh Pandey, Full Stack Developer (Django, Next.js)" />
   <meta property="og:description"
-    content="Explore Harsh Pandey's portfolio of production websites, SaaS platforms, custom ecommerce integrations, and business software deployed for live users." />
-  <meta property="og:image" content="https://lucifer01430.github.io/assets/img/developer-profile.png" />
+    content="Projects by Harsh Pandey, Full Stack Developer (Django, Next.js)" />
+  <meta property="og:image" content="https://lucifer01430.github.io/Portfolio/assets/img/developer-profile.png" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://lucifer01430.github.io/projects.html" />
-  <meta property="twitter:title" content="Projects — Harsh Pandey | Freelance Full Stack Developer & SaaS Builder" />
+  <meta property="twitter:url" content="https://lucifer01430.github.io/Portfolio/projects.html" />
+  <meta property="twitter:title" content="Projects by Harsh Pandey, Full Stack Developer (Django, Next.js)" />
   <meta property="twitter:description"
-    content="Explore Harsh Pandey's portfolio of production websites, SaaS platforms, custom ecommerce integrations, and business software deployed for live users." />
-  <meta property="twitter:image" content="https://lucifer01430.github.io/assets/img/developer-profile.png" />
+    content="Projects by Harsh Pandey, Full Stack Developer (Django, Next.js)" />
+  <meta property="twitter:image" content="https://lucifer01430.github.io/Portfolio/assets/img/developer-profile.png" />
 
   <script>
     (function () {
@@ -154,9 +152,9 @@
             <img src="assets/img/developer-profile.png" alt="Harsh Pandey" class="mobile-profile-img" />
             <div>
               <div class="mobile-profile-name">Harsh Pandey</div>
-              <div class="mobile-profile-status">
-                <span class="status-dot"></span> Available for Work
-              </div>
+              <a href="contact.html" class="mobile-profile-status">
+                <span class="status-dot"></span> Get in touch
+              </a>
             </div>
           </div>
         </li>
@@ -169,7 +167,7 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <div class="d-flex align-items-center gap-3">
-        <div class="nav-status">Available for Work</div>
+        <a href="contact.html" class="nav-status">Get in touch</a>
         <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle theme">
           <i class="fas fa-sun"></i>
         </button>
@@ -194,12 +192,12 @@
         <i class="fas fa-briefcase"></i> Portfolio
       </div>
       <h1 class="section-title animate-hero-delay-1" style="font-size: clamp(2.2rem, 5vw, 3.5rem)">
-        Production <span class="gradient-text">Projects</span>
+        My <span class="gradient-text">Projects</span>
       </h1>
       <div class="section-divider animate-hero-delay-2"></div>
       <p class="section-sub animate-hero-delay-2">
-        Real-world solutions built for real businesses. Every project here was
-        deployed to production and serves live users.
+        These 23 projects include live websites, software, prototypes, and templates.
+        I designed the features and logic. I used AI tools to help build most of these projects.
       </p>
     </div>
   </section>
@@ -211,6 +209,7 @@
       <!-- Filters -->
       <div class="projects-filter" data-aos="fade-up">
         <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="saas">SaaS</button>
         <button class="filter-btn" data-filter="hospitality">Hospitality</button>
         <button class="filter-btn" data-filter="healthcare">Healthcare</button>
         <button class="filter-btn" data-filter="education">Education</button>
@@ -222,7 +221,101 @@
       <!-- Project Grid -->
       <div class="projects-grid">
 
-        <!-- 1. The Aviyaan Luxe Serenity -->
+        <!-- Featured projects -->
+        <div class="project-card" id="gympulse" data-category="saas" data-project data-featured data-aos="fade-up"
+          data-aos-delay="100" style="scroll-margin-top: calc(var(--nav-height) + 30px);">
+          <div class="d-flex flex-column h-100">
+            <div class="project-card-header">
+              <div class="project-card-gradient"
+                style="background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(244,63,94,0.2));"></div>
+              <i class="project-card-icon fas fa-dumbbell" aria-hidden="true"></i>
+              <span class="project-card-category"
+                style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#f59e0b; border:1px solid #f59e0b80;">Featured · SaaS</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-title">GymPulse</div>
+              <p class="project-card-desc">A multi-tenant SaaS app for gym owners to manage memberships, check-ins,
+                and payments across branches. It includes Razorpay subscription billing, calendar-based reports,
+                and graphs. GymPulse has one paying customer.</p>
+              <p class="project-card-desc">My role: I built the app and deployed it on my Hostinger KVM VPS with Nginx,
+                PM2, and SSL.</p>
+              <div class="project-card-tags">
+                <span class="project-tag">Next.js</span>
+                <span class="project-tag">TypeScript</span>
+                <span class="project-tag">React</span>
+                <span class="project-tag">Prisma</span>
+                <span class="project-tag">PostgreSQL</span>
+                <span class="project-tag">Razorpay</span>
+              </div>
+            </div>
+            <div class="project-card-footer mt-auto">
+              <span class="text-muted"><i class="fas fa-globe"></i> Early access</span>
+              <a href="https://gympulse.cloud/" target="_blank" rel="noopener noreferrer" class="view-btn">
+                <span>Visit Website</span> <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-category="business" data-project data-featured data-aos="fade-up" data-aos-delay="100">
+          <div class="d-flex flex-column h-100">
+            <div class="project-card-header">
+              <div class="project-card-gradient"
+                style="background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(129,140,248,0.2));"></div>
+              <i class="project-card-icon fas fa-link" aria-hidden="true"></i>
+              <span class="project-card-category"
+                style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#38bdf8; border:1px solid #38bdf880;">Featured · Business</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-title">StackShooter + SmartHub</div>
+              <p class="project-card-desc">StackShooter’s company website includes SmartHub, a free business page builder.
+                Paid plans add five themes, digital business cards, short links, and customizable QR codes.</p>
+              <p class="project-card-desc">My role: I built the company website and the SmartHub page builder.</p>
+              <div class="project-card-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Django</span>
+                <span class="project-tag">SQLite</span>
+                <span class="project-tag">JavaScript</span>
+              </div>
+            </div>
+            <div class="project-card-footer mt-auto">
+              <span class="text-muted"><i class="fas fa-globe"></i> Live</span>
+              <a href="https://stackshooter.com/" target="_blank" rel="noopener noreferrer" class="view-btn">
+                <span>Visit Website</span> <i class="fas fa-arrow-right"></i></a>
+              <a href="https://stackshooter.com/smart-hub/" target="_blank" rel="noopener noreferrer" class="view-btn">
+                <span>SmartHub</span> <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-category="webapp" data-project data-featured data-aos="fade-up" data-aos-delay="100">
+          <div class="d-flex flex-column h-100">
+            <div class="project-card-header">
+              <div class="project-card-gradient"
+                style="background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(56,189,248,0.2));"></div>
+              <i class="project-card-icon fas fa-bed" aria-hidden="true"></i>
+              <span class="project-card-category"
+                style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#22c55e; border:1px solid #22c55e80;">Featured · Web App</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-title">StackStay</div>
+              <p class="project-card-desc">A prototype for PG and hostel owners to collect rent, track attendance,
+                and manage meal plans. A Django version is planned.</p>
+              <p class="project-card-desc">My role: I built the frontend prototype in HTML, CSS, and JavaScript.</p>
+              <div class="project-card-tags">
+                <span class="project-tag">HTML</span>
+                <span class="project-tag">CSS</span>
+                <span class="project-tag">JavaScript</span>
+              </div>
+            </div>
+            <div class="project-card-footer mt-auto">
+              <span class="text-muted"><i class="fas fa-globe"></i> Frontend demo</span>
+              <a href="https://stackstay.stackshooter.com/" target="_blank" rel="noopener noreferrer" class="view-btn">
+                <span>Live Demo</span> <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Aviyaan Luxe Serenity -->
         <div class="project-card" data-category="hospitality" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
@@ -235,11 +328,17 @@
           </div>
           <div class="project-card-body">
             <div class="project-card-title">The Aviyaan Luxe Serenity</div>
-            <p class="project-card-desc">Full-stack hospitality management with multi-role dashboards, room booking,
-              ticket booking, blog management for a luxury wellness resort in Lucknow.</p>
-            <div class="project-card-tags"><span class="project-tag">Python</span><span
-                class="project-tag">Django</span><span class="project-tag">Bootstrap</span><span
-                class="project-tag">JavaScript</span></div>
+            <p class="project-card-desc">I customized a purchased theme for this resort website, built its blog
+              management system in Django, and optimized images page by page using WebP. I manage keywords,
+              meta tags, Google Search Console, Tag Manager, and Analytics.</p>
+            <p class="project-card-desc">My role: I manage on-page SEO and help maintain the Django backend.</p>
+            <div class="project-card-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">Django</span>
+              <span class="project-tag">Jazzmin</span>
+              <span class="project-tag">SEO</span>
+              <span class="project-tag">WebP</span>
+            </div>
           </div>
           <div class="project-card-footer">
             <span class="text-muted"><i class="fas fa-globe"></i> Live Production</span>
@@ -248,8 +347,8 @@
           </div>
         </div>
 
-        <!-- 2. Venues Showcase of Aviyaan (New) -->
-        <div class="project-card" data-category="business" data-project data-aos="fade-up" data-aos-delay="100">
+        <!-- Venues Showcase of Aviyaan -->
+        <div class="project-card" data-category="hospitality" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(129,140,248,0.2));"></div>
@@ -257,16 +356,16 @@
               alt="Venues Showcase of Aviyaan"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
-              style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#38bdf8; border:1px solid #38bdf880;">Real
-              Estate</span>
+              style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#38bdf8; border:1px solid #38bdf880;">Hospitality</span>
           </div>
           <div class="project-card-body">
             <div class="project-card-title">Venues Showcase of Aviyaan</div>
-            <p class="project-card-desc">Python + Django based property showcase platform for venues, with rich media
-              galleries and inquiry management.</p>
-            <div class="project-card-tags"><span class="project-tag">Python</span><span
-                class="project-tag">Django</span><span class="project-tag">Bootstrap</span><span
-                class="project-tag">PostgreSQL</span></div>
+            <p class="project-card-desc">A Django image gallery showcasing the resort’s venues.</p>
+            <p class="project-card-desc">My role: I worked on the gallery’s frontend.</p>
+            <div class="project-card-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">Django</span>
+            </div>
           </div>
           <div class="project-card-footer">
             <span class="text-muted"><i class="fas fa-globe"></i> Live Production</span>
@@ -275,7 +374,94 @@
           </div>
         </div>
 
-        <!-- 3. KIPS Hospitals -->
+        <!-- SPM Hospital Kanpur -->
+        <div class="project-card" data-category="healthcare" data-project data-aos="fade-up" data-aos-delay="100">
+          <div class="project-card-header">
+            <div class="project-card-gradient"
+              style="background: linear-gradient(135deg, rgba(129,140,248,0.2), rgba(245,158,11,0.2));"></div>
+            <img src="assets/img/projects/spm-hospital-kanpur.webp" width="450" height="243"
+              alt="SPM Hospital Kanpur home page"
+              style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
+            <span class="project-card-category"
+              style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#818cf8; border:1px solid #818cf880;">Healthcare</span>
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-title">SPM Hospital Kanpur</div>
+            <p class="project-card-desc">The hospital’s website runs on Python and Django. A separate developer built the backend.</p>
+            <p class="project-card-desc">My role: I updated the UI/UX, improved on-page SEO, keywords, and meta tags,
+              and tested data entry.</p>
+            <div class="project-card-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">Django</span>
+              <span class="project-tag">SEO</span>
+            </div>
+          </div>
+          <div class="project-card-footer">
+            <span class="text-muted"><i class="fas fa-globe"></i> Live Production</span>
+            <a href="https://spmhospitals.in/" target="_blank" class="view-btn"><span>Visit Website</span> <i
+                class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- SPM Nursing College -->
+        <div class="project-card" data-category="education" data-project data-aos="fade-up" data-aos-delay="100">
+          <div class="project-card-header">
+            <div class="project-card-gradient"
+              style="background: linear-gradient(135deg, rgba(244,63,94,0.2), rgba(129,140,248,0.2));"></div>
+            <img src="assets/img/projects/spm-nursing-college.webp" width="450" height="229" loading="lazy"
+              alt="SPM Nursing College home page"
+              style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
+            <span class="project-card-category"
+              style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#f43f5e; border:1px solid #f43f5e80;">Education</span>
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-title">SPM Nursing College</div>
+            <p class="project-card-desc">The college’s website runs on Python and Django. A separate developer built the backend.</p>
+            <p class="project-card-desc">My role: I updated the UI/UX, improved on-page SEO, keywords, and meta tags,
+              and tested data entry.</p>
+            <div class="project-card-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">Django</span>
+              <span class="project-tag">SEO</span>
+            </div>
+          </div>
+          <div class="project-card-footer">
+            <span class="text-muted"><i class="fas fa-globe"></i> Live Production</span>
+            <a href="https://spmnc.in/" target="_blank" class="view-btn"><span>Visit Website</span> <i
+                class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Shri KL Shastri Samarak Sansthan -->
+        <div class="project-card" data-category="healthcare" data-project data-aos="fade-up" data-aos-delay="100">
+          <div class="project-card-header">
+            <div class="project-card-gradient"
+              style="background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(34,197,94,0.2));"></div>
+            <img src="assets/img/projects/shri-kl-shastri-samarak-sansthan.webp" width="450" height="239" loading="lazy"
+              alt="Shri KL Shastri Samarak Sansthan home page"
+              style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
+            <span class="project-card-category"
+              style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#38bdf8; border:1px solid #38bdf880;">Healthcare</span>
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-title">Shri KL Shastri Samarak Sansthan</div>
+            <p class="project-card-desc">The site runs on Python and Django. A separate developer built the backend.</p>
+            <p class="project-card-desc">My role: I updated the UI/UX, improved on-page SEO, keywords, and meta tags,
+              and tested data entry.</p>
+            <div class="project-card-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">Django</span>
+              <span class="project-tag">SEO</span>
+            </div>
+          </div>
+          <div class="project-card-footer">
+            <span class="text-muted"><i class="fas fa-globe"></i> Live Production</span>
+            <a href="https://shriklshastrisamaraksansthan.com/" target="_blank" class="view-btn"><span>Visit
+                Website</span> <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- KIPS Hospitals -->
         <div class="project-card" data-category="healthcare" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
@@ -300,89 +486,13 @@
           </div>
         </div>
 
-        <!-- 4. SPM Hospital Kanpur -->
-        <div class="project-card" data-category="healthcare" data-project data-aos="fade-up" data-aos-delay="100">
-          <div class="project-card-header">
-            <div class="project-card-gradient"
-              style="background: linear-gradient(135deg, rgba(129,140,248,0.2), rgba(245,158,11,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=16_qMMFzZ9CZSm8IR7deaW2DdXGRrQ6Ri&sz=w450"
-              alt="SPM Hospital Kanpur"
-              style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
-            <span class="project-card-category"
-              style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#818cf8; border:1px solid #818cf880;">Healthcare</span>
-          </div>
-          <div class="project-card-body">
-            <div class="project-card-title">SPM Hospital Kanpur</div>
-            <p class="project-card-desc">Professional multispeciality hospital website – Django, SEO optimized,
-              accessible design.</p>
-            <div class="project-card-tags"><span class="project-tag">Python</span><span
-                class="project-tag">Django</span><span class="project-tag">Bootstrap</span><span
-                class="project-tag">SEO</span></div>
-          </div>
-          <div class="project-card-footer">
-            <span class="text-muted"><i class="fas fa-globe"></i> Live Production</span>
-            <a href="https://spmhospitals.in/" target="_blank" class="view-btn"><span>Visit Website</span> <i
-                class="fas fa-arrow-right"></i></a>
-          </div>
-        </div>
-
-        <!-- 5. SPM Nursing College -->
-        <div class="project-card" data-category="education" data-project data-aos="fade-up" data-aos-delay="100">
-          <div class="project-card-header">
-            <div class="project-card-gradient"
-              style="background: linear-gradient(135deg, rgba(244,63,94,0.2), rgba(129,140,248,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=1CefQU_24_h80y7-zeWLGfTBYF45Y7pjo&sz=w450" alt="SPM Nursing College"
-              style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
-            <span class="project-card-category"
-              style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#f43f5e; border:1px solid #f43f5e80;">Education</span>
-          </div>
-          <div class="project-card-body">
-            <div class="project-card-title">SPM Nursing College</div>
-            <p class="project-card-desc">Educational website for nursing institution – program details, admission info,
-              Django backend.</p>
-            <div class="project-card-tags"><span class="project-tag">Python</span><span
-                class="project-tag">Django</span><span class="project-tag">Bootstrap</span><span
-                class="project-tag">JavaScript</span></div>
-          </div>
-          <div class="project-card-footer">
-            <span class="text-muted"><i class="fas fa-globe"></i> Live Production</span>
-            <a href="https://spmnc.in/" target="_blank" class="view-btn"><span>Visit Website</span> <i
-                class="fas fa-arrow-right"></i></a>
-          </div>
-        </div>
-
-        <!-- 6. KLS Nursing Hospital -->
-        <div class="project-card" data-category="healthcare" data-project data-aos="fade-up" data-aos-delay="100">
-          <div class="project-card-header">
-            <div class="project-card-gradient"
-              style="background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(34,197,94,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=1r3IEFpbAjNt7KXaIZICqHaJktEME9emc&sz=w450"
-              alt="KLS Nursing Hospital"
-              style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
-            <span class="project-card-category"
-              style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#38bdf8; border:1px solid #38bdf880;">Healthcare</span>
-          </div>
-          <div class="project-card-body">
-            <div class="project-card-title">KLS Nursing Hospital</div>
-            <p class="project-card-desc">Comprehensive healthcare and nursing college website – Django based,
-              facilities, academic programs.</p>
-            <div class="project-card-tags"><span class="project-tag">Python</span><span
-                class="project-tag">Django</span><span class="project-tag">Bootstrap</span><span
-                class="project-tag">JavaScript</span></div>
-          </div>
-          <div class="project-card-footer">
-            <span class="text-muted"><i class="fas fa-globe"></i> Live Production</span>
-            <a href="https://shriklshastrisamaraksansthan.com/" target="_blank" class="view-btn"><span>Visit
-                Website</span> <i class="fas fa-arrow-right"></i></a>
-          </div>
-        </div>
-
-        <!-- 7. QR Management Suite -->
+        <!-- QR Management Suite -->
         <div class="project-card" data-category="utility" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(244,63,94,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=1UAkKOAVI82X89v8-Gvcp6JLgQNDLviYp&sz=w450" alt="QR Management Suite"
+            <img src="assets/img/projects/qr-management-suite.webp" width="450" height="383" loading="lazy"
+              alt="QR Management Suite sign-in and registration page"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
               style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#f59e0b; border:1px solid #f59e0b80;">Utility</span>
@@ -391,6 +501,8 @@
             <div class="project-card-title">QR Management Suite</div>
             <p class="project-card-desc">Secure QR generation with email auth, hotkey verification, PDF upload, instant
               QR download.</p>
+            <p class="project-card-desc">My role: I built this PHP tool for Aviyaan to create QR codes for PDFs and URLs.
+              Login is required.</p>
             <div class="project-card-tags"><span class="project-tag">PHP</span><span
                 class="project-tag">MySQL</span><span class="project-tag">Bootstrap</span><span
                 class="project-tag">JavaScript</span></div>
@@ -402,12 +514,14 @@
           </div>
         </div>
 
-        <!-- 8. SIA AIR CON -->
+        <!-- Demos and templates -->
+        <!-- SIA AIR CON -->
         <div class="project-card" data-category="business" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(129,140,248,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=1yDuTmo2EwotXmZe7hjpUwF39jpWVHuxP&sz=w450" alt="SIA AIR CON"
+            <img src="assets/img/projects/sia-air-con.webp" width="450" height="207" loading="lazy"
+              alt="Siya Aircon Solutions home page"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
               style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#38bdf8; border:1px solid #38bdf880;">Business</span>
@@ -427,13 +541,13 @@
           </div>
         </div>
 
-        <!-- 9. Shikshabhavan Home Tutions -->
+        <!-- Shikshabhavan Home Tutions -->
         <div class="project-card" data-category="education" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(129,140,248,0.2), rgba(245,158,11,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=1d1CzhspujVvpGDn6SeWOZReJVEkKEvPT&sz=w450"
-              alt="Shikshabhavan Home Tutions"
+            <img src="assets/img/projects/shikshabhavan-home-tuition.webp" width="450" height="296" loading="lazy"
+              alt="Shikshabhavan home tuition landing page"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
               style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#818cf8; border:1px solid #818cf880;">Education</span>
@@ -453,12 +567,13 @@
           </div>
         </div>
 
-        <!-- 10. Tiny Trails -->
+        <!-- Tiny Trails -->
         <div class="project-card" data-category="business" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(244,63,94,0.2), rgba(34,197,94,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=16RzLj0iaB2kHLIrro_EKFzoBP2gnnVMk&sz=w450" alt="Tiny Trails"
+            <img src="assets/img/projects/tiny-trails.webp" width="450" height="300" loading="lazy"
+              alt="Tiny Trails summer camp home page"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
               style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#f43f5e; border:1px solid #f43f5e80;">Business</span>
@@ -477,13 +592,13 @@
           </div>
         </div>
 
-        <!-- 11. Impression Wedding -->
+        <!-- Impression Wedding -->
         <div class="project-card" data-category="business" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(244,63,94,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=1-2vCN4FoZjAi89PborcafsUcuzxBsRyI&sz=w450"
-              alt="Impression Wedding"
+            <img src="assets/img/projects/impression-wedding.webp" width="450" height="226" loading="lazy"
+              alt="Impressions Wedding &amp; Events home page"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
               style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#f59e0b; border:1px solid #f59e0b80;">Business</span>
@@ -503,12 +618,13 @@
           </div>
         </div>
 
-        <!-- 12. Resort Template -->
+        <!-- Resort Template -->
         <div class="project-card" data-category="business" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(56,189,248,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=1rW2L6KTuuH1Fe0myDZhidK9M9y_T2tTo&sz=w450" alt="Resort Template"
+            <img src="assets/img/projects/resort-template.webp" width="450" height="214" loading="lazy"
+              alt="Resort template with a booking form"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
               style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#22c55e; border:1px solid #22c55e80;">Business</span>
@@ -528,13 +644,13 @@
           </div>
         </div>
 
-        <!-- 13. KIPS Hospital Template -->
+        <!-- KIPS Hospital Template -->
         <div class="project-card" data-category="healthcare" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(129,140,248,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=1v87jlP0r2dA4FnBI94fU9ANZ4B18LfqC&sz=w450"
-              alt="KIPS Hospital Template"
+            <img src="assets/img/projects/kips-hospital-template.webp" width="450" height="196" loading="lazy"
+              alt="KIPS Hospital template with appointment search"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
               style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#38bdf8; border:1px solid #38bdf880;">Healthcare</span>
@@ -554,12 +670,13 @@
           </div>
         </div>
 
-        <!-- 14. HTML MDN Website -->
+        <!-- HTML MDN Website -->
         <div class="project-card" data-category="education" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(129,140,248,0.2), rgba(245,158,11,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=1lDqLK3w1gd2S4YHqmSCjVVS38QZi9Qsm&sz=w450" alt="HTML MDN Website"
+            <img src="assets/img/projects/html-mdn-website.webp" width="450" height="213" loading="lazy"
+              alt="HTML learning guide with a topic sidebar"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
               style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#818cf8; border:1px solid #818cf880;">Education</span>
@@ -579,13 +696,13 @@
           </div>
         </div>
 
-        <!-- 15. Python Mastery With Harsh -->
+        <!-- Python Mastery With Harsh -->
         <div class="project-card" data-category="education" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(244,63,94,0.2), rgba(34,197,94,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=1dlJfR4tddUSCW35Xf3X73GpLk3pG30U2&sz=w450"
-              alt="Python Mastery With Harsh"
+            <img src="assets/img/projects/python-mastery-with-harsh.webp" width="450" height="226" loading="lazy"
+              alt="Python Mastery with Harsh course home page"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
               style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#f43f5e; border:1px solid #f43f5e80;">Education</span>
@@ -605,24 +722,27 @@
           </div>
         </div>
 
-        <!-- 16. GYM Pulse -->
+        <!-- GymPulse Prototype -->
         <div class="project-card" data-category="webapp" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(244,63,94,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=18-Gkhmi8B7bhE-Mt0bmViEczIfsDDylj&sz=w450" alt="GYM Pulse"
+            <img src="assets/img/projects/gympulse-prototype.webp" width="450" height="233" loading="lazy"
+              alt="GymPulse prototype dashboard with attendance and revenue charts"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
               style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#f59e0b; border:1px solid #f59e0b80;">Web
               App</span>
           </div>
           <div class="project-card-body">
-            <div class="project-card-title">GYM Pulse</div>
-            <p class="project-card-desc">Gym management prototype – track members, attendance, payments, invoices. Ready
-              for SaaS evolution.</p>
-            <div class="project-card-tags"><span class="project-tag">HTML5</span><span
-                class="project-tag">CSS3</span><span class="project-tag">JavaScript</span><span
-                class="project-tag">Bootstrap</span></div>
+            <div class="project-card-title">GymPulse Prototype</div>
+            <p class="project-card-desc">The early HTML, CSS, and JavaScript frontend prototype of the
+              <a href="#gympulse">GymPulse SaaS</a> app.</p>
+            <div class="project-card-tags">
+              <span class="project-tag">HTML5</span>
+              <span class="project-tag">CSS3</span>
+              <span class="project-tag">JavaScript</span>
+            </div>
           </div>
           <div class="project-card-footer">
             <span class="text-muted"><i class="fab fa-github"></i> GitHub Pages Demo</span>
@@ -631,12 +751,13 @@
           </div>
         </div>
 
-        <!-- 17. Hisaab Hub -->
+        <!-- Hisaab Hub -->
         <div class="project-card" data-category="webapp" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(34,197,94,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=1z36mW4m-XaWGmiJzig5wkUL5NcH-qHF-&sz=w450" alt="Hisaab Hub"
+            <img src="assets/img/projects/hisaab-hub.webp" width="450" height="352" loading="lazy"
+              alt="Hisaab Hub budgeting app overview"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
               style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#38bdf8; border:1px solid #38bdf880;">Web
@@ -657,12 +778,13 @@
           </div>
         </div>
 
-        <!-- 18. To Do List Web App -->
+        <!-- To Do List Web App -->
         <div class="project-card" data-category="webapp" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(56,189,248,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=1p9ctuRPTOdDQbe1X4BklZQg5DnDXocsT&sz=w450" alt="To Do List Web App"
+            <img src="assets/img/projects/to-do-list-web-app.webp" width="450" height="252" loading="lazy"
+              alt="To-do list with priorities and due dates"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
               style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#22c55e; border:1px solid #22c55e80;">Web
@@ -682,12 +804,13 @@
           </div>
         </div>
 
-        <!-- 19. Notes Web App -->
+        <!-- Notes Web App -->
         <div class="project-card" data-category="webapp" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(244,63,94,0.2), rgba(129,140,248,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=1pKl4jt7RSC3iqkFoh7z0bBHvsWWjd53l&sz=w450" alt="Notes Web App"
+            <img src="assets/img/projects/notes-web-app.webp" width="450" height="221" loading="lazy"
+              alt="Notes editor with an empty notes list"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
               style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#f43f5e; border:1px solid #f43f5e80;">Web
@@ -707,13 +830,13 @@
           </div>
         </div>
 
-        <!-- 20. Bike Expense Tracker -->
+        <!-- Bike Expense Tracker -->
         <div class="project-card" data-category="webapp" data-project data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-header">
             <div class="project-card-gradient"
               style="background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(34,197,94,0.2));"></div>
-            <img src="https://drive.google.com/thumbnail?id=1iKANAnG4cMbvCSGb6UibfnH67M4zOKNC&sz=w450"
-              alt="Bike Expense Tracker"
+            <img src="assets/img/projects/bike-expense-tracker.webp" width="450" height="498" loading="lazy"
+              alt="Bike Expense Tracker login form"
               style="width:100%; height:220px; object-fit:cover; border-radius:12px; display:block;">
             <span class="project-card-category"
               style="background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:#f59e0b; border:1px solid #f59e0b80;">Web
@@ -745,8 +868,7 @@
           Have a Project <span class="gradient-text">in Mind?</span>
         </h2>
         <p class="cta-desc">
-          Let's discuss your requirements and build something exceptional
-          together.
+          Get in touch to discuss a project or ask about my work.
         </p>
         <a href="contact.html" class="btn-primary-glow"><i class="fas fa-paper-plane"></i> Start a Conversation</a>
       </div>
@@ -760,9 +882,8 @@
         <div>
           <div class="footer-brand">Harsh.dev</div>
           <p class="footer-desc">
-            Full Stack Web Developer crafting production-ready solutions from
-            idea to deployment. Specializing in PHP, Python, Django, and
-            scalable business applications.
+            Full Stack Developer based in Lucknow, with 3+ years of experience.
+            I build websites and applications with Django and Next.js.
           </p>
           <div class="footer-social">
             <a href="mailto:harshpandeylucifer@gmail.com" aria-label="Email">
@@ -828,8 +949,7 @@
       <div class="footer-bottom">
         <div class="footer-divider"></div>
         <p class="footer-bottom-text">
-          © 2026 Harsh Pandey. Turning ideas into websites, software, and
-          scalable digital experiences.
+          © 2026 Harsh Pandey.
         </p>
       </div>
     </div>
@@ -858,6 +978,72 @@
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script src="assets/js/terminal.js"></script>
   <script src="assets/js/main.js"></script>
+  <script>
+    // Let links navigate without also opening the card's details.
+    document.querySelectorAll(".project-card a").forEach(link => {
+      link.addEventListener("click", event => {
+        event.stopPropagation();
+        if (link.hash === "#gympulse" && document.getElementById("gympulse").style.display === "none") {
+          document.querySelector('[data-filter="all"]').click();
+        }
+      });
+    });
+
+    // Use the card's own status and role in the shared modal.
+    document.querySelector(".projects-grid").addEventListener("click", event => {
+      const card = event.target.closest(".project-card");
+      const callout = document.querySelector("#projectModal .callout");
+      if (!card || !callout) return;
+
+      const status = card.querySelector(".project-card-footer .text-muted");
+      const role = card.querySelector(".project-card-desc + .project-card-desc");
+      callout.querySelector(".callout-title").textContent = status.textContent.trim();
+      callout.querySelector(".callout-body").textContent = role?.textContent.trim() || "";
+    });
+
+    // terminal.js instantiates DevTerminal on DOMContentLoaded. Keep this page's copy local.
+    DevTerminal = class ProjectsTerminal extends DevTerminal {
+      typeLines(lines, delay) {
+        const subtitle = lines.find(line => line.text.includes("SaaS Builder"));
+        if (subtitle) subtitle.text = "║   Full Stack Developer • Django, Next.js  ║";
+        super.typeLines(lines, delay);
+      }
+
+      cmdAbout() {
+        this.addLine("Harsh Pandey • Full Stack Developer (Django, Next.js) • Lucknow • 3+ years");
+      }
+
+      cmdWhoami() {
+        this.cmdAbout();
+      }
+
+      cmdContact() {
+        const email = document.querySelector(".footer-social [href^='mailto:']");
+        this.addLine('<a href="contact.html">Get in touch</a> • ' + this.escapeHtml(email.href.slice(7)));
+      }
+
+      cmdExperience() {
+        this.addLine("The Aviyaan • Mar 2024 – Present");
+        this.addLine("Digital Software Sewa • Jan 2023 – Feb 2024");
+      }
+
+      cmdProjects() {
+        const count = document.querySelectorAll(".project-card").length;
+        this.addLine(count + " projects • Featured projects");
+        document.querySelectorAll("[data-featured]").forEach(card => {
+          const title = card.querySelector(".project-card-title").textContent;
+          const status = card.querySelector(".project-card-footer .text-muted").textContent.trim();
+          const tech = [...card.querySelectorAll(".project-tag")].map(tag => tag.textContent);
+          this.addLine(this.escapeHtml([title, status, tech.join(", ")].join(" • ")));
+        });
+      }
+
+      cmdAchievements() {
+        this.addLine("Built and deployed GymPulse with Next.js. It has one paying customer.");
+        this.addLine("Built the blog management system for The Aviyaan Luxe Serenity in Django.");
+      }
+    };
+  </script>
 </body>
 
 </html>

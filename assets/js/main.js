@@ -81,6 +81,7 @@ function initProjects(dialog) {
       button.setAttribute('aria-pressed', String(active));
     }
     count.textContent = visible + (visible === 1 ? ' project' : ' projects');
+    document.dispatchEvent(new Event('projects:filtered'));
   }
   for (const button of filters) {
     button.addEventListener('click', () => filterProjects(button.dataset.filter));

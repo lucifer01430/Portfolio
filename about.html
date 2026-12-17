@@ -41,6 +41,7 @@
     </script>
     <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/style.css" />
+    <script src="assets/js/motion.js" defer></script>
     <script src="assets/js/main.js" defer></script>
     <script src="assets/js/terminal.js" defer></script>
   </head>
@@ -154,36 +155,46 @@
       <div class="stack">
         <div class="container">
           <a href="skills.html">Tech stack</a>
-          <ul>
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#python"></use></svg>
-              Python
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#django"></use></svg>
-              Django
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#nextdotjs"></use></svg>
-              Next.js
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#react"></use></svg>
-              React
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#typescript"></use></svg>
-              TypeScript
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#postgresql"></use></svg>
-              PostgreSQL
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#git"></use></svg>
-              Git
-            </li>
-          </ul>
+          <div class="stack-window">
+            <ul>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#python"></use></svg>
+                Python
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#django"></use></svg>
+                Django
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#nextdotjs"></use></svg>
+                Next.js
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#react"></use></svg>
+                React
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#typescript"></use></svg>
+                TypeScript
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#postgresql"></use></svg>
+                PostgreSQL
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#git"></use></svg>
+                Git
+              </li>
+            </ul>
+          </div>
+          <button class="stack-toggle icon-btn" type="button" aria-label="Pause animation" title="Pause animation">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+            </svg>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 4v16l14-8z" />
+            </svg>
+          </button>
         </div>
       </div>
       <section class="section container">

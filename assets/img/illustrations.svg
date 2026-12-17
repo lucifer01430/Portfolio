@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- The drawings inherit the portfolio's paper, ink and orange theme colors. -->
+  <g id="marks" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5">
+    <path d="M36 57v13m-6.5-6.5h13M269 166v10m-5-5h10"/>
+    <path fill="var(--orange)" d="M260 19q1 13 13 14-12 1-13 14-1-13-13-14 12-1 13-14Z"/>
+    <path d="M58 168q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10Z"/>
+    <circle cx="286" cy="112" r="3"/><circle cx="81" cy="26" r="2"/>
+  </g>
+
+  <symbol id="projects" viewBox="0 0 320 220" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#marks"/>
+    <g transform="rotate(7 170 105)">
+      <rect x="109" y="37" width="147" height="114" rx="10" fill="var(--orange)"/>
+      <path d="M227 138h17v-17m-8 9h-9" fill="none"/>
+    </g>
+    <g transform="rotate(-6 145 110)">
+      <rect x="62" y="57" width="170" height="122" rx="11" fill="currentColor"/>
+      <rect x="56" y="50" width="170" height="122" rx="11" fill="var(--surface)"/>
+      <path d="M56 76h170M176 63h36"/>
+      <path d="M71 63h.1m10 0h.1m10 0h.1" stroke-width="5"/>
+      <rect x="71" y="91" width="67" height="65" rx="5" fill="var(--orange)"/>
+      <path d="m71 139 22-21 15 15 12-10 18 18v10q0 5-5 5H76q-5 0-5-5Z" fill="var(--paper)"/>
+      <circle cx="116" cy="106" r="6" fill="var(--paper)"/>
+      <path d="M154 94h55m-55 12h39m-39 12h48M157 144h22" stroke-width="4"/>
+    </g>
+    <path d="m188 116 54 26-21 6 16 24-12 8-16-25-14 17Z" fill="currentColor" transform="translate(4 5)"/>
+    <path d="m188 116 54 26-21 6 16 24-12 8-16-25-14 17Z" fill="var(--orange)"/>
+  </symbol>
+
+  <symbol id="skills" viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#marks"/>
+    <defs><path id="tile" fill="inherit" d="m160 80 95 46q9 5 0 10l-88 43q-7 3-14 0l-88-43q-9-5 0-10Z"/></defs>
+    <use href="#tile" y="11" fill="currentColor"/>
+    <use href="#tile" fill="var(--surface)"/>
+    <use href="#tile" y="-19" fill="currentColor"/>
+    <use href="#tile" y="-29" fill="var(--orange)"/>
+    <use href="#tile" y="-49" fill="currentColor"/>
+    <use href="#tile" y="-59" fill="var(--surface)"/>
+    <path d="m139 58-21 13 21 12m42-25 21 13-21 12m-12-32-18 39" stroke-width="5"/>
+    <path d="m75 74 72 35m101-35-71 35" stroke-width="1.6" stroke-dasharray="2 5"/>
+  </symbol>
+
+  <symbol id="experience" viewBox="0 0 320 220" fill="var(--surface)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#marks"/>
+    <g transform="rotate(-6 150 113)">
+      <path d="M114 71V47q0-13 13-13h48q13 0 13 13v24h-14V49h-46v22Z" fill="currentColor"/>
+      <path d="M109 67V43q0-13 13-13h48q13 0 13 13v24h-14V45h-46v22Z"/>
+      <rect x="67" y="67" width="176" height="115" rx="14" fill="currentColor"/>
+      <rect x="60" y="60" width="176" height="115" rx="14"/>
+      <path d="M60 93q86 42 176 0v12q-90 42-176 0Z" fill="currentColor"/>
+      <path d="M60 97V74q0-14 14-14h148q14 0 14 14v23q-88 41-176 0Z" fill="var(--orange)"/>
+      <rect x="133" y="105" width="30" height="27" rx="5"/>
+      <path d="M144 118h8M75 145v12q0 4 5 4h17m1-87h-5m-8 0h-5"/>
+    </g>
+    <circle cx="227" cy="157" r="37" fill="currentColor"/>
+    <circle cx="223" cy="152" r="37"/>
+    <circle cx="223" cy="152" r="29" fill="var(--orange)"/>
+    <path d="m209 152 9 10 19-21" stroke-width="6" fill="none"/>
+  </symbol>
+
+  <symbol id="services" viewBox="0 0 320 220" fill="var(--surface)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#marks"/>
+    <g transform="rotate(-6 145 110)">
+      <rect x="68" y="48" width="163" height="131" rx="13" fill="currentColor"/>
+      <rect x="61" y="41" width="163" height="131" rx="13"/>
+      <path d="M61 66h163m-54-12h39"/>
+      <path d="M76 54h.1m10 0h.1m10 0h.1" stroke-width="5"/>
+      <path d="M82 89h118M82 119h118M82 149h118" stroke-width="4"/>
+      <g fill="var(--orange)">
+        <circle cx="107" cy="89" r="10"/>
+        <circle cx="153" cy="119" r="10"/>
+        <circle cx="119" cy="149" r="10"/>
+      </g>
+    </g>
+    <path d="m212 100 18 0 3 12 7 3 11-6 13 13-6 11 3 7 12 3v18l-12 3-3 7 6 11-13 13-11-6-7 3-3 12h-18l-3-12-7-3-11 6-13-13 6-11-3-7-12-3v-18l12-3 3-7-6-11 13-13 11 6 7-3Z" transform="translate(3 -5) rotate(12 221 152)" fill="var(--orange)"/>
+    <circle cx="224" cy="147" r="23" fill="currentColor"/>
+    <circle cx="226" cy="149" r="17"/>
+  </symbol>
+
+  <symbol id="plane" viewBox="0 0 230 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M6 67c39 22 97-19 71-33-19-10-30 60 56 34" stroke-dasharray="5 7" stroke-width="2"/>
+    <g transform="rotate(-8 175 48)">
+      <path d="m126 40 94-24-36 72-21-26-17 11 2-19Z" fill="currentColor"/>
+      <path d="m123 35 94-24-36 72-21-26-17 11 2-19Z" fill="var(--orange)"/>
+      <path d="m143 68 2-19 72-38-57 46Z" fill="var(--paper)"/>
+      <path d="m160 57-6-6-11 17" fill="currentColor"/>
+    </g>
+  </symbol>
+</svg>

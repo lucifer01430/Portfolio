@@ -54,6 +54,63 @@ document.addEventListener('keydown', event => {
 });
 matchMedia('(max-width: 1010px)').addEventListener('change', () => setMenu(false));
 
+// Keep the header navigation as the source for page names and current links.
+function initMobileTabs() {
+  const phone = matchMedia('(max-width: 767px)');
+  const tabs = document.createElement('nav');
+  tabs.className = 'mobile-tabs';
+  tabs.setAttribute('aria-label', 'Main navigation');
+  const sheet = document.createElement('dialog');
+  sheet.id = 'more-sheet';
+  sheet.setAttribute('aria-labelledby', 'more-heading');
+
+  const icon = name => `<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#${name}"></use></svg>`;
+  function pageLink(file, symbol, label) {
+    const source = document.querySelector(`#navbar a:not(.brand)[href="${file}.html"]`);
+    const link = source.cloneNode(false);
+    link.removeAttribute('class');
+    link.innerHTML = icon(symbol);
+    link.append(label || source.textContent);
+    return link;
+  }
+
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.id = 'more-tabs';
+  more.setAttribute('aria-haspopup', 'dialog');
+  more.setAttribute('aria-controls', sheet.id);
+  more.innerHTML = `
+    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+    </svg>More`;
+  tabs.append(pageLink('index', 'home'), pageLink('projects', 'panels-top-left'),
+    pageLink('skills', 'layers'), pageLink('contact', 'mail', 'Contact'), more);
+
+  sheet.innerHTML = `
+    <div class="sheet-heading">
+      <h2 id="more-heading">More</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close menu">${icon('x')}</button>
+    </div>
+    <a href="assets/resume/harsh-resume.pdf" download>${icon('download')}Download résumé</a>`;
+  sheet.lastElementChild.before(pageLink('about', 'user'), pageLink('experience', 'briefcase'),
+    pageLink('services', 'wrench'));
+  if (sheet.querySelector('[aria-current]')) more.classList.add('current-section');
+  const active = tabs.querySelector('[aria-current], .current-section');
+  active?.insertAdjacentHTML('beforeend', '<img class="tab-bug" src="assets/favicon/favicon.svg" alt="" width="26" height="26">');
+
+  more.addEventListener('click', () => sheet.showModal());
+  sheet.addEventListener('click', event => {
+    if (event.target.closest('a')) sheet.close();
+  });
+  document.getElementById('navbar').after(tabs, sheet);
+  phone.addEventListener('change', () => {
+    setMenu(false);
+    if (sheet.open) sheet.close();
+  });
+}
+
+initMobileTabs();
+
 // The plane remains a direct WhatsApp link without JavaScript.
 function initChat(plane) {
   const dialog = document.createElement('dialog');

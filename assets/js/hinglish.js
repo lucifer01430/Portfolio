@@ -4,6 +4,8 @@
 const hinglishMessages = {
   "Skip to content": "Seedha content par jao",
   "Harsh.dev home": "Harsh.dev ka home page",
+  "More": "Aur",
+  "Close menu": "Menu band karo",
   "Main navigation": "Main menu",
   "About": "Mere baare mein",
   "Experience": "Anubhav",

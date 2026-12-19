@@ -1267,3 +1267,112 @@ html[lang="hi-Latn"] .workstation .quip { font-size: .94em; }
   #bug-check-in { animation: bug-arrive .3s ease-out; }
   #bug-check-in [role="status"] svg { animation: boop .55s .2s; }
 }
+
+/* Phone navigation. The regular header stays available without scripts. */
+.mobile-tabs { display: none; }
+@media (max-width: 767px) {
+  html:has(.mobile-tabs) {
+    --tabs-space: calc(92px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: var(--tabs-space);
+  }
+  body:has(.mobile-tabs) { padding-bottom: var(--tabs-space); }
+  body:has(.mobile-tabs) #bug-check-in {
+    bottom: var(--tabs-space);
+    max-height: calc(100dvh - var(--tabs-space) - 12px);
+  }
+  .site-nav:has(+ .mobile-tabs) :is(#navHamburger, .contact-link) { display: none; }
+  .site-nav:has(+ .mobile-tabs) #openTerminalNav { display: inline-flex; }
+  .site-nav:has(+ .mobile-tabs) .nav-tools .icon-btn { width: clamp(36px, 11vw, 44px); height: 44px; }
+  .mobile-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    z-index: 11;
+    inset-inline: 0;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    margin: auto;
+    width: min(480px, 100% - 20px);
+    padding: 5px;
+    border-radius: 23px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: 0 6px 28px #16140e1c, 0 1px 5px #16140e0a;
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    .mobile-tabs {
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(16px);
+    }
+  }
+  .mobile-tabs > * {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 4px;
+    position: relative;
+    min-height: 54px;
+    border-radius: 17px;
+    font-size: clamp(.68rem, 3vw, .78rem);
+    line-height: 1.2;
+    font-weight: 550;
+    color: var(--muted);
+  }
+  .mobile-tabs > :focus-visible { outline-offset: -2px; outline-width: 2px; }
+  .mobile-tabs .icon { width: 22px; height: 22px; }
+  .mobile-tabs > :is([aria-current], .current-section, :active, :focus-visible) {
+    color: var(--highlight);
+    background: color-mix(in srgb, var(--orange) 12%, transparent);
+  }
+  .mobile-tabs > :is([aria-current], .current-section)::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    width: 25px;
+    height: 3px;
+    border-radius: 4px;
+    background: var(--orange);
+  }
+  .tab-bug { display: none; }
+  #more-sheet {
+    margin: auto auto 0;
+    width: min(100%, 500px);
+    max-width: 100%;
+    border-radius: 26px 26px 0 0;
+    padding: 18px 22px calc(22px + env(safe-area-inset-bottom, 0px));
+  }
+  .sheet-heading, #more-sheet a { display: flex; align-items: center; gap: 14px; }
+  .sheet-heading { justify-content: space-between; margin-bottom: 10px; }
+  .sheet-heading h2 { font-size: 1.45rem; }
+  .sheet-heading button { width: 44px; height: 44px; }
+  #more-sheet a { min-height: 56px; border-top: 1px solid var(--line); font-weight: 550; }
+  #more-sheet a:is(:hover, :active, [aria-current], [download]) { color: var(--highlight); }
+  #more-sheet a[aria-current]::after {
+    content: "";
+    margin-left: auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .mobile-tabs > :is([aria-current], .current-section) .icon {
+    animation: tab-pop .38s 1s cubic-bezier(.2,1.7,.5,1);
+  }
+  .tab-bug {
+    display: block;
+    position: absolute;
+    bottom: calc(100% + 4px);
+    pointer-events: none;
+    opacity: 0;
+    animation: tab-peek 24s 2s infinite;
+  }
+  #more-sheet[open] { animation: sheet-up .25s ease-out; }
+}
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@keyframes tab-pop { from { transform: scale(.68); } }
+@keyframes tab-peek {
+  0%, 9%, 100% { opacity: 0; transform: translateY(12px) scale(.7); }
+  1.5%, 7% { opacity: 1; transform: rotate(-12deg); }
+  4% { opacity: 1; transform: translateY(-3px) rotate(10deg); }
+}

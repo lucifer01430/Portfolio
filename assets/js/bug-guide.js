@@ -44,6 +44,7 @@
       case 'languageToggle': return document.documentElement.lang === 'en' ? 'Hinglish mein padhein?' : 'Back to English?';
       case 'themeToggle': return target.title;
       case 'copy-email': return 'Copy the email address in one tap.';
+      case 'more-tabs': return 'Explore all the pages.';
       case 'navHamburger': return target.getAttribute('aria-expanded') === 'true' ? 'Close the menu.' : 'Explore all the pages.';
     }
     const href = target.getAttribute('href') || '';

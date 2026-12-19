@@ -69,16 +69,23 @@ function initChat(plane) {
       <path d="M148 21q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12M48 76q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9" fill="var(--orange)"/>
       <g transform="translate(43 10)">
         <use href="assets/img/bug.svg#bug" width="120" height="104"></use>
-        <use href="assets/img/bug.svg#wink" width="120" height="104"></use>
-        <use href="assets/img/bug.svg#letter" width="120" height="104"></use>
+        <use class="invite" href="assets/img/bug.svg#wink" width="120" height="104"></use>
+        <use class="invite" href="assets/img/bug.svg#letter" width="120" height="104"></use>
+        <use class="protest" href="assets/img/bug.svg#grumpy" width="120" height="104"></use>
       </g>
     </svg>
-    <h2 id="chat-question">Want to chat <br>with Harsh<span class="accent">?</span></h2>
-    <p id="chat-note">Both buttons open WhatsApp.</p>
+    <h2 id="chat-question">
+      <span class="invite">Want to chat <br>with Harsh<span class="accent">?</span></span>
+      <span class="protest" lang="hi-Latn">Arre bhai<span class="accent">!</span></span>
+    </h2>
+    <p id="chat-note">
+      <span class="invite">Both buttons open WhatsApp.</span>
+      <span class="protest" lang="hi-Latn">Itna issue hai toh Harsh se WhatsApp pe baat kar lo. Mujhe baar-baar ungli mat karo!</span>
+    </p>
     <div class="chat-actions">
       <a class="btn secondary">Yes</a>
       <a class="btn primary">For sure!
-        <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#whatsapp"></use></svg>
+        <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#send"></use></svg>
       </a>
     </div>`;
   for (const link of dialog.querySelectorAll('a')) {
@@ -88,13 +95,31 @@ function initChat(plane) {
     link.addEventListener('click', () => dialog.close());
   }
   document.body.append(dialog);
+
+  function openChat(trigger) {
+    const origin = trigger.getBoundingClientRect();
+    dialog.classList.toggle('poked', trigger !== plane);
+    dialog.style.setProperty('--flight-x', origin.left + origin.width / 2 - innerWidth / 2 + 'px');
+    dialog.style.setProperty('--flight-y', origin.top + origin.height / 2 - innerHeight / 2 + 'px');
+    dialog.showModal();
+  }
+
   plane.setAttribute('aria-haspopup', 'dialog');
   plane.addEventListener('click', event => {
     event.preventDefault();
-    const origin = plane.getBoundingClientRect();
-    dialog.style.setProperty('--flight-x', origin.left + origin.width * .75 - innerWidth / 2 + 'px');
-    dialog.style.setProperty('--flight-y', origin.top + origin.height / 2 - innerHeight / 2 + 'px');
-    dialog.showModal();
+    openChat(plane);
+  });
+
+  const bug = document.querySelector('.sidekick');
+  let taps = [];
+  bug?.addEventListener('click', () => {
+    const now = performance.now();
+    taps = taps.filter(time => now - time < 4000);
+    taps.push(now);
+    if (taps.length === 3) {
+      taps = [];
+      openChat(bug);
+    }
   });
 }
 

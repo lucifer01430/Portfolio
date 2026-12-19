@@ -183,8 +183,33 @@ img { max-width: 100%; display: block; height: auto; }
 }
 .hero-layout { display: grid; grid-template-columns: 55% 45%; align-items: center; padding: clamp(76px,7vw,106px) 0; }
 .hero h1 { margin: 18px 0 21px -.05em; font-size: clamp(3.5rem,6.42vw,5.65rem); font-weight: 690; line-height: 1.06; letter-spacing: -.055em; }
-.hero .lead { max-width: 525px; width: 94%; }
-.hero .actions { margin-top: 32px; }
+.hero .lead { max-width: 525px; width: 94%; text-wrap: balance; }
+.stack-prompt {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 32px;
+  gap: 10px;
+  margin-top: 12px;
+  color: var(--ink);
+  font: 560 clamp(.88rem, 1.26vw, 1.06rem)/1.5 var(--mono);
+  letter-spacing: -.025em;
+}
+.stack-prompt .icon { color: var(--orange); }
+.stack-prompt:is(:hover, :focus-visible) { color: var(--highlight); }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .stack-prompt span {
+    border-right: 2px solid var(--orange);
+    padding-right: 4px;
+    line-height: 1.2;
+    min-height: 1.2em;
+    animation: cursor-blink 1.1s step-end infinite;
+  }
+  main:has(.stack.paused) .stack-prompt span { animation-play-state: paused; }
+}
+@keyframes cursor-blink { 50% { border-color: transparent; } }
+.hero .actions { margin-top: 26px; }
 .hero-meta { display: flex; align-items: center; gap: 23px; margin-top: 32px; }
 .hero-meta > span { color: var(--muted); display: flex; align-items: center; gap: 7px; font-size: .93rem; }
 .hero-meta > span::before { content: ""; width: 1px; height: 21px; background: var(--rule); margin-right: 16px; }
@@ -461,6 +486,7 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
 #chat-dialog [data-close]:hover { border-color: var(--highlight); }
 .chat-mascot { display: block; width: min(75%, 210px); margin: 0 auto 10px; }
 #chat-question { font-size: clamp(1.9rem, 7vw, 2.35rem); }
+#chat-dialog:not(.poked) .protest, #chat-dialog.poked .invite { display: none; }
 #chat-note { margin: 12px 0 24px; font-size: .93rem; }
 .chat-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; }
 .chat-actions .btn { padding-inline: 8px; gap: 8px; }
@@ -469,7 +495,8 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   .chat-mascot { width: 100px; }
   #chat-question { font-size: 1.5rem; }
   #chat-question br { display: none; }
-  #chat-note { margin: 6px 0 12px; }
+  #chat-dialog:not(.poked) .protest, #chat-dialog.poked .invite { display: none; }
+#chat-note { margin: 6px 0 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #chat-dialog[open] { animation: chat-arrival .44s cubic-bezier(.2,.8,.25,1); }
@@ -585,7 +612,6 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   .heading h2 { font-size: clamp(1.53rem,6.1vw,2.05rem); }
   .heading .more { font-size: .82rem; gap: 3px; }
   .hero-layout { padding-block: 50px 44px; gap: 60px; }
-  .hero .actions { margin-top: 26px; }
   .hero-meta { margin-top: 21px; gap: 16px; }
   .hero-meta > span::before { margin-right: 9px; }
   .hero h1 { margin-block: 14px 16px; }
@@ -648,7 +674,7 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* The loader is inserted only on a first visit with motion enabled. */
+/* A single timeline keeps the intro visible even on cached loads. */
 .preloader {
   position: fixed;
   inset: 0;
@@ -658,30 +684,38 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   place-content: center;
   justify-items: center;
   gap: 14px;
-  font: 730 3.25rem/1 Geist, sans-serif;
-  letter-spacing: -.06em;
-  background: var(--paper);
-  animation: loader-limit .98s step-end forwards;
+  background: radial-gradient(circle, color-mix(in srgb, var(--orange) 9%, transparent), transparent 320px), var(--paper);
+  animation: loader-out .94s ease-in forwards;
 }
-.boot-logo { display: flex; align-items: center; gap: 10px; }
-.boot-logo svg { width: 90px; overflow: visible; animation: boot-hop .48s ease-out both; }
+.boot-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 730 3.6rem/1 Geist, sans-serif;
+  letter-spacing: -.06em;
+}
+.boot-logo svg { width: 120px; overflow: visible; animation: boot-hop .52s ease-out both; }
+.boot-wink { opacity: 0; animation: blink .36s .4s step-end; }
+.boot-eyes { animation: hide-eyes .36s .4s step-end; }
+.boot-caption { font: 600 1.55rem/1 Caveat, cursive; transform: rotate(-3deg); }
 .preloader::after {
   content: "";
-  width: 182px;
+  width: 212px;
   height: 3px;
+  margin-top: 4px;
   border-radius: 4px;
   background: linear-gradient(var(--orange) 0 0) left / 100% 100% no-repeat var(--line);
-  animation: loader-progress .46s ease-out;
+  animation: loader-progress .74s ease-out;
 }
-.preloader.done { animation: loader-limit .98s step-end forwards, loader-out .6s forwards; }
 @keyframes boot-hop {
   from { transform: translate(-34px, 0) rotate(-16deg); }
   40% { transform: translate(-14px, -18px) rotate(8deg); }
   75% { transform: translateY(4px) scale(1.06,.93); }
 }
+@keyframes blink { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes hide-eyes { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
 @keyframes loader-progress { from { background-size: 4% 100%; } }
-@keyframes loader-out { 55% { opacity: .98; } to { opacity: 0; } }
-@keyframes loader-limit { to { visibility: hidden; } }
+@keyframes loader-out { 76% { opacity: 1; } to { visibility: hidden; opacity: 0; } }
 
 /* Fixed-size numeric columns keep the labels still while the numbers change. */
 .metrics {
@@ -899,19 +933,6 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
 /* Keep a fixed hit area while the paper plane takes off. */
 .plane { display: block; position: relative; min-height: 44px; }
 .plane .illustration { width: 100%; overflow: visible; }
-.chat-mark {
-  position: absolute;
-  right: -2%;
-  bottom: 2%;
-  width: clamp(24px, 18%, 34px);
-  aspect-ratio: 1;
-  padding: 4px;
-  color: #fff;
-  background: #13864a;
-  border: 2px solid var(--paper);
-  border-radius: 50%;
-}
-#contactForm .chat-mark { width: 22px; padding: 2px; border-color: var(--surface); }
 .plane span {
   position: absolute;
   left: 0;

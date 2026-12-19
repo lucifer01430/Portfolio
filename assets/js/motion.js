@@ -4,13 +4,14 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   function showLoader() {
-    if (reduced.matches || document.readyState === 'complete') return;
+    if (reduced.matches) return;
+    // Replay on refresh, but don't interrupt navigation between portfolio pages.
+    const navigation = performance.getEntriesByType('navigation')[0];
     try {
-      if (sessionStorage.getItem('hp-intro')) return;
+      if (navigation?.type !== 'reload' && sessionStorage.getItem('hp-intro')) return;
       sessionStorage.setItem('hp-intro', 'seen');
     } catch {
-      // Without storage there is no reliable way to show it only once.
-      return;
+      // Storage is optional. The intro can still play in private browsing.
     }
 
     const overlay = document.createElement('div');
@@ -20,26 +21,70 @@
       <div class="boot-logo">
         <svg viewBox="0 0 120 104">
           <use href="assets/img/bug.svg#bug"></use>
-          <use href="assets/img/bug.svg#eyes"></use>
+          <use class="boot-eyes" href="assets/img/bug.svg#eyes"></use>
+          <use class="boot-wink" href="assets/img/bug.svg#wink"></use>
           <use href="assets/img/bug.svg#wave"></use>
         </svg>
         <span>HP<span class="accent">.</span></span>
-      </div>`;
+      </div>
+      <span class="boot-caption">Waking up the bug…</span>`;
     const remove = () => overlay.remove();
-    const fade = () => {
-      if (!overlay.isConnected || overlay.classList.contains('done')) return;
-      overlay.classList.add('done');
-      setTimeout(remove, 640);
-    };
     overlay.addEventListener('animationend', event => {
-      if (event.animationName === 'loader-out') remove();
+      if (event.target === overlay) remove();
     });
     reduced.addEventListener('change', remove, { once: true });
-    window.addEventListener('load', fade, { once: true });
     window.addEventListener('pagehide', remove, { once: true });
-    setTimeout(fade, 320);
-    setTimeout(remove, 940);
+    setTimeout(remove, 980);
     document.body.prepend(overlay);
+  }
+
+  function initTypewriter(stack, prompt) {
+    const groups = [
+      'Python · Django', 'TypeScript · Next.js', 'JavaScript · React',
+      'HTML5 · CSS3 · Bootstrap', 'PHP · MySQL', 'PostgreSQL · Prisma',
+      'SQLite', 'REST APIs · Razorpay', 'Linux VPS · Nginx · PM2',
+      'Hostinger · SSL · DNS', 'Git · GitHub', 'VS Code · Postman',
+      'Search Console', 'Tag Manager', 'Google Analytics'
+    ];
+    const fallback = prompt.textContent;
+    let group = 0, length = 0, deleting = false, timer;
+
+    function tick() {
+      const text = groups[group];
+      length += deleting ? -1 : 1;
+      prompt.textContent = text.slice(0, length);
+      if (length === text.length) {
+        deleting = true;
+        timer = setTimeout(tick, 1600);
+      } else {
+        if (!length) {
+          deleting = false;
+          group = (group + 1) % groups.length;
+        }
+        timer = setTimeout(tick, deleting ? 26 : 65);
+      }
+    }
+
+    function sync() {
+      clearTimeout(timer);
+      if (reduced.matches) {
+        prompt.textContent = fallback;
+        length = 0;
+        deleting = false;
+      } else if (stack.classList.contains('paused')) {
+        // Keep the whole group readable while paused.
+        prompt.textContent = groups[group];
+        length = groups[group].length;
+        deleting = true;
+      } else if (!document.hidden) {
+        timer = setTimeout(tick, length ? 150 : 0);
+      }
+    }
+
+    stack.querySelector('.stack-toggle').addEventListener('click', sync);
+    document.addEventListener('visibilitychange', sync);
+    reduced.addEventListener('change', sync);
+    sync();
   }
 
   function initStack(stack) {
@@ -79,7 +124,11 @@
 
   showLoader();
   const stack = document.querySelector('.stack');
-  if (stack) initStack(stack);
+  if (stack) {
+    initStack(stack);
+    const prompt = document.querySelector('.stack-prompt span');
+    if (prompt) initTypewriter(stack, prompt);
+  }
 
   const hero = document.querySelector('.hero');
   const metrics = document.querySelector('.metrics');

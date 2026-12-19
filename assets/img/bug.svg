@@ -21,6 +21,13 @@
     <ellipse cx="55" cy="49" rx="13" ry="16"/>
     <path d="M58 44v8" stroke-width="7"/><path d="m82 40-11 8 12 3" fill="none" stroke-width="4"/>
   </symbol>
+  <symbol id="grumpy" viewBox="0 0 120 104" fill="#fff" stroke="#201c19" stroke-width="3" stroke-linecap="round">
+    <path d="M43 41 66 47Q66 65 52 62 40 60 43 41ZM67 47 88 38Q92 58 79 60 67 62 67 47Z"/>
+    <path d="M57 47v5m20-7v6" stroke-width="6"/>
+    <path d="M58 69q7-2 14 0" stroke="#ff782f" stroke-width="7"/>
+    <path d="M59 73q6-8 13-2" fill="none"/>
+    <path d="m90 28 6-11m1 16 13-6m-10 13 10 1" fill="none" stroke="#ff601f" stroke-width="4"/>
+  </symbol>
   <symbol id="coffee" viewBox="0 0 120 104" stroke="#201c19" stroke-width="3" fill="#fff4da" stroke-linejoin="round">
     <path d="M106 51q17-1 4 12h-5M89 48h21l-2 20H92Z"/><path d="M96 44q4-3 0-7t1-7m7 12q-5-4 0-9" stroke="currentColor" stroke-width="2.4" fill="none"/>
   </symbol>

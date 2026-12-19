@@ -151,78 +151,17 @@ function createBugNote(message, prop = 'wave') {
   return note;
 }
 
-function initCardGuide(cards) {
-  const hint = createBugNote('');
-  hint.classList.add('bug-hint');
-  hint.hidden = true;
-  hint.setAttribute('aria-hidden', 'true');
-  document.body.append(hint);
-  const desktop = matchMedia('(hover: hover) and (pointer: fine)');
-  let timer;
-  let activeCard;
-  function hide() {
-    clearTimeout(timer);
-    activeCard = null;
-    hint.hidden = true;
-  }
-  function show(card) {
-    if (!desktop.matches || activeCard === card) return;
-    hide();
-    activeCard = card;
-    timer = setTimeout(() => {
-      if (card.hidden || document.querySelector('dialog[open]')) return;
-      const box = card.getBoundingClientRect();
-      const nav = document.querySelector('.site-nav').getBoundingClientRect().bottom;
-      if (box.bottom <= nav || box.top >= innerHeight) return;
-      hint.querySelector('span').textContent = card.dataset.bugTip;
-      hint.hidden = false;
-      const x = box.left + (box.width - hint.offsetWidth) / 2;
-      const above = box.top - hint.offsetHeight - 8;
-      const below = box.bottom + 8;
-      // For a tall project, let the bug sit over the image, away from the links.
-      let top = above;
-      if (above < nav) {
-        top = below + hint.offsetHeight < innerHeight ? below : Math.max(nav + 8, box.top + 12);
-      }
-      hint.style.left = Math.max(12, Math.min(x, innerWidth - hint.offsetWidth - 12)) + 'px';
-      hint.style.top = top + 'px';
-    }, 220);
-  }
-  for (const card of cards) {
-    if (!card.matches('[data-project]')) {
-      const details = document.createElement('details');
-      details.className = 'bug-disclosure';
-      const label = document.createElement('summary');
-      label.append(createBugNote('Bug tip'));
-      details.append(label, document.createTextNode(card.dataset.bugTip));
-      card.append(details);
-      if (!card.querySelector('a')) card.tabIndex = 0;
-      card.setAttribute('aria-description', card.dataset.bugTip);
-    }
-    card.addEventListener('pointerenter', () => show(card));
-    // Scrolling can bring a card under a stationary pointer before it moves.
-    card.addEventListener('pointermove', () => show(card));
-    card.addEventListener('pointerleave', hide);
-    card.addEventListener('focusin', () => show(card));
-    card.addEventListener('focusout', hide);
-  }
-  window.addEventListener('scroll', () => {
-    hide();
-    const focused = document.activeElement.closest('[data-bug-tip]');
-    if (focused && document.activeElement.matches(':focus-visible')) show(focused);
-  }, { passive: true });
-  window.addEventListener('resize', hide);
-  document.addEventListener('projects:filtered', hide);
-  document.addEventListener('pointerdown', hide);
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      clearTimeout(timer);
-      hint.hidden = true;
-    }
-  });
+// Touch users can expand tips on cards that don't already open a project dialog.
+for (const card of document.querySelectorAll('[data-bug-tip]:not([data-project])')) {
+  const details = document.createElement('details');
+  details.className = 'bug-disclosure';
+  const label = document.createElement('summary');
+  label.append(createBugNote('Bug tip'));
+  details.append(label, document.createTextNode(card.dataset.bugTip));
+  card.append(details);
+  if (!card.querySelector('a')) card.tabIndex = 0;
+  card.setAttribute('aria-description', card.dataset.bugTip);
 }
-const guidedCards = document.querySelectorAll('[data-bug-tip]');
-if (guidedCards.length) initCardGuide(guidedCards);
 
 // Keep a single source for each card's description, role, tags and links.
 function initProjects(dialog) {

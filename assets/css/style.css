@@ -1112,7 +1112,9 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
 .bug-note svg { flex: none; width: 52px; overflow: visible; }
 .bug-hint {
   position: fixed;
-  z-index: 9;
+  z-index: 24;
+  margin: 0;
+  inset: auto;
   pointer-events: none;
   width: max-content;
   max-width: min(304px, calc(100vw - 24px));
@@ -1139,7 +1141,7 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   .bug-disclosure .bug-note::after { content: "+"; font-family: var(--mono); }
   .bug-disclosure[open] .bug-note::after { content: "−"; }
 }
-.modal-body .bug-note, #contactForm .bug-note, #terminal-modal .bug-note {
+.modal-body .bug-note, #contactForm .bug-note, #terminal-modal > .bug-note {
   background: color-mix(in srgb, var(--orange) 7%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--orange) 24%, var(--line));
   border-radius: 12px;
@@ -1148,17 +1150,17 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
 .modal-body .bug-note { margin-top: 22px; }
 #contactForm .bug-note { grid-column: 1/-1; min-height: 74px; }
 #contactForm h2 { margin: 0; }
-#terminal-modal .bug-note {
+#terminal-modal > .bug-note {
   margin: 16px 22px 0;
   min-height: 78px;
 }
-#terminal-modal .bug-note button { display: grid; place-items: center; min-height: 44px; flex: none; }
-#terminal-modal .bug-note svg { width: 62px; }
+#terminal-modal > .bug-note button { display: grid; place-items: center; min-height: 44px; flex: none; }
+#terminal-modal > .bug-note svg { width: 62px; }
 #shortcuts button:is(:first-child,:nth-child(2)) { color: var(--highlight); }
 @media (max-width: 650px) {
-  #terminal-modal .bug-note { margin: 12px 12px 0; min-height: 98px; }
+  #terminal-modal > .bug-note { margin: 12px 12px 0; min-height: 98px; }
   .bug-note { gap: 8px; font-size: .86rem; }
-  #terminal-modal .bug-note svg, #contactForm .bug-note svg, .modal-body .bug-note svg { width: 43px; }
+  #terminal-modal > .bug-note svg, #contactForm .bug-note svg, .modal-body .bug-note svg { width: 43px; }
   #shortcuts { padding: 12px; gap: 6px; }
   #terminal-modal .terminal-body { height: min(34dvh, 300px); }
 }
@@ -1188,23 +1190,6 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
 }
 #languageToggle .icon { width: 17px; height: 17px; }
 #languageToggle:is(:hover, :focus-visible) { color: var(--highlight); border-color: var(--highlight); }
-.language .bug-note {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 12px);
-  width: max-content;
-  padding: 8px 16px 8px 10px;
-  border-radius: 16px 4px 16px 16px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  pointer-events: none;
-  visibility: hidden;
-}
-.language .bug-note svg { width: 42px; }
-@media (hover: hover) and (pointer: fine) {
-  .language:is(:hover, :has(:focus-visible)) .bug-note { visibility: visible; animation: bug-arrive .24s ease-out; }
-}
 @media (min-width: 1011px) and (max-width: 1210px) {
   .nav-links { gap: 12px; }
   .nav-links a { font-size: .855rem; }
@@ -1219,7 +1204,6 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
 @media (max-width: 480px) {
   #openTerminalNav { display: none; }
   .mobile-terminal { display: flex; align-items: center; gap: 10px; padding: 12px 6px; font-weight: 500; }
-  .language .bug-note { right: -48px; }
 }
 @media (max-width: 420px) {
   .contact-link { font-size: 0; width: 36px; padding: 0; gap: 0; }

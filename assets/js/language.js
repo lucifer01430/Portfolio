@@ -18,9 +18,6 @@
       <span></span>
     </button>`;
   const button = control.querySelector('button');
-  const tip = createBugNote('');
-  tip.setAttribute('aria-hidden', 'true');
-  control.append(tip);
   document.getElementById('themeToggle').after(control);
 
   function translateLine(line) {
@@ -110,8 +107,6 @@
     button.lang = hinglish ? 'en' : 'hi-Latn';
     button.querySelector('span').textContent = hinglish ? 'English' : 'Hinglish';
     button.setAttribute('aria-label', hinglish ? 'Switch to English' : 'Hinglish mein padho');
-    tip.querySelector('span').textContent = hinglish ? 'Back to English?' : 'Hinglish mein padhein?';
-    tip.lang = button.lang;
     render(document.querySelector('title'), hinglish);
     render(document.body, hinglish);
     if (hinglish) {

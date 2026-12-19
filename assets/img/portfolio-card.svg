@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>Harsh Pandey — Full Stack Developer</title>
+  <desc>A winking orange bug pops out of a terminal running git blame and asks “Who, me?”</desc>
+  <style>
+    @font-face{font-family:Geist;src:url(../fonts/geist.woff2);font-weight:100 900}
+    @font-face{font-family:Mono;src:url(../fonts/geist-mono.woff2);font-weight:100 900}
+    @font-face{font-family:Caveat;src:url(../fonts/caveat.woff2);font-weight:400 700}
+    text{font-family:Geist,sans-serif;fill:#1a1a19;font-weight:750}
+    .code{font-family:Mono,monospace;font-weight:600}
+  </style>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#dad8cf" stroke-width="1.4"/>
+    </pattern>
+    <linearGradient id="fade"><stop offset=".32" stop-color="#fcfbf8"/><stop offset=".78" stop-color="#fcfbf8" stop-opacity="0"/></linearGradient>
+    <radialGradient id="sun"><stop stop-color="#ffb68a"/><stop offset="1" stop-color="#ffdac0" stop-opacity="0"/></radialGradient>
+    <path id="star" d="M0-25Q3-3 21 0Q3 3 0 25Q-3 3-21 0Q-3-3 0-25Z" fill="#ff601f" stroke="#201c19" stroke-width="3"/>
+  </defs>
+  <rect width="1200" height="630" fill="#fcfbf8"/>
+  <ellipse cx="890" cy="350" rx="465" ry="360" fill="url(#sun)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#fade)"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="m92 75-11 11 11 11m26-22 11 11-11 11m-8-27-10 32" stroke="#ff601f" stroke-width="4.5" fill="none"/>
+    <text x="146" y="98" font-size="36" letter-spacing="-2">Harsh<tspan fill="#ff601f">.</tspan>dev</text>
+    <text x="72" y="290" font-size="146" letter-spacing="-9">Harsh<tspan x="72" dy="137">Pandey<tspan fill="#ff601f">.</tspan></tspan></text>
+    <path d="M82 535h54" stroke="#ff601f" stroke-width="5"/>
+    <text x="157" y="544" class="code" font-size="26" letter-spacing="2">FULL STACK DEVELOPER</text>
+    <!-- Terminal -->
+    <g transform="translate(631 185) rotate(-6 230 160)" stroke="#201c19" stroke-width="6">
+      <rect x="11" y="14" width="466" height="324" rx="25" fill="#201c19"/>
+      <rect width="466" height="324" rx="25" fill="#fff9ec"/>
+      <path d="M0 59H466"/>
+      <circle cx="33" cy="30" r="9" fill="#ff601f" stroke-width="4"/>
+      <circle cx="64" cy="30" r="9" fill="#ffd29b" stroke-width="4"/>
+      <circle cx="95" cy="30" r="9" fill="white" stroke-width="4"/>
+      <path d="M400 30h34m-34 9h34" stroke-width="4"/>
+      <rect x="16" y="76" width="434" height="231" rx="12" fill="#262321"/>
+      <text x="42" y="142" class="code" font-size="39" style="fill:#fff9ec" stroke="none"><tspan fill="#ff782f">&gt;</tspan> git blame<tspan fill="#ff782f">_</tspan></text>
+      <path d="M50 181h70m-70 25h112m-112 25h52" stroke="#57504a" stroke-width="10"/>
+      <!-- Bug peeking over the bezel -->
+      <g transform="translate(129 115) scale(3.1)" stroke-width="2.3">
+        <path d="M51 36Q49 21 32 20m32 23Q64 14 76 7" fill="none" stroke="#fff9ec"/>
+        <circle cx="32" cy="20" r="3" fill="#ff782f" stroke="#fff9ec"/>
+        <circle cx="77" cy="7" r="3" fill="#ff782f" stroke="#fff9ec"/>
+        <path d="M25 61C25 15 81 9 88 53 96 95 25 97 25 61Z" fill="#ff782f"/>
+        <path d="M26 54q-4 33 36 32Q36 77 39 48Z" fill="#262321"/>
+        <path d="M31 58h7m-4 11h6" stroke="#ffb66b"/>
+        <path d="M46 33q10-9 20-5" stroke="#ffbf84" fill="none"/>
+        <circle cx="50" cy="68" r="3" fill="#d55319" stroke="none"/>
+        <ellipse cx="55" cy="49" rx="13" ry="16" fill="white"/>
+        <path d="M58 44v8" stroke-width="6"/>
+        <path d="m82 40-11 8 12 3M59 69q6 7 12-1" fill="none" stroke-width="3"/>
+        <path d="M26 59Q8 61 5 43" fill="none" stroke="#fff9ec" stroke-width="3"/>
+        <path d="M89 60q14 5 20-13" fill="none" stroke-width="3"/>
+      </g>
+    </g>
+    <text x="695" y="104" transform="rotate(-5 695 104)" style="font-family:Caveat,cursive" font-size="69">Who, me?</text>
+    <path d="M972 81c82-37 67 47 38 21-19-18 57-9 64 39m-16-10 17 14 8-20" stroke="#201c19" stroke-width="4" fill="none"/>
+    <use href="#star" x="604" y="176"/>
+    <use href="#star" transform="translate(645 124) scale(.55)"/>
+    <use href="#star" transform="translate(1112 546) scale(.8)"/>
+  </g>
+</svg>

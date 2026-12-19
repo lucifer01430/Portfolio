@@ -6,6 +6,36 @@
   const input = dialog.querySelector('#terminal-input');
   const log = dialog.querySelector('#terminal-log');
   const viewport = dialog.querySelector('.terminal-body');
+  const greeting = 'I’m Bug. Type “bug” for a page tip or “surprise” for a project.';
+  const guide = createBugNote(greeting);
+  dialog.querySelector('.terminal-top').after(guide);
+  const mascot = document.createElement('button');
+  mascot.type = 'button';
+  mascot.title = 'Get a page tip from Bug';
+  mascot.setAttribute('aria-label', mascot.title);
+  mascot.append(guide.querySelector('svg'));
+  mascot.addEventListener('click', () => run('bug'));
+  guide.prepend(mascot);
+  const guideText = guide.querySelector('span');
+  guideText.setAttribute('role', 'status');
+  const pageTips = {
+    'page-index': ['The computer opens this terminal. Ctrl or ⌘ + K works on every page.', 'Try the computer', '#hero'],
+    'page-projects': ['GymPulse started as an HTML prototype. See where it landed.', 'Find GymPulse', '#gympulse'],
+    'page-about': ['Curious how Harsh runs GymPulse? Look for Deployment.', 'How I work', '#how-i-work'],
+    'page-skills': ['Project links under each stack show where Harsh used it.', 'Explore the stack', '#skills-grid'],
+    'page-services': ['There are five steps. Testing makes me nervous.', 'Development process', '#process'],
+    'page-experience': ['Look for the subscription billing work on GymPulse.', 'Work highlights', '#highlights'],
+    'page-contact': ['Tap the paper plane for WhatsApp. I’ll bring the envelope.', 'Send a message', '#contactForm']
+  };
+  const picks = [
+    ['GymPulse', 'gympulse', 'From a prototype to a gym SaaS.'],
+    ['SmartHub', 'stackshooter', 'A business page builder inside StackShooter.'],
+    ['StackStay', 'stackstay', 'Explore a hostel management prototype.'],
+    ['The Aviyaan', 'aviyaan', 'A resort website with a Django blog.'],
+    ['GymPulse Prototype', 'demo-9', 'Meet the early frontend before the SaaS.'],
+    ['Bike Expense Tracker', 'demo-13', 'Fuel, servicing and mods in one demo.']
+  ];
+  let lastPick;
   const history = [];
   let cursor = 0;
 
@@ -37,6 +67,19 @@
   }
 
   const commands = {
+    bug() {
+      const page = Object.keys(pageTips).find(key => document.body.classList.contains(key));
+      const [tip, label, href] = pageTips[page] || [greeting, 'Explore projects', 'projects.html'];
+      guideText.textContent = tip;
+      link(label, href);
+    },
+    surprise() {
+      const choices = picks.filter(pick => pick !== lastPick);
+      lastPick = choices[Math.floor(Math.random() * choices.length)];
+      const [name, id, hint] = lastPick;
+      guideText.textContent = hint;
+      link('Bug’s pick · ' + name, 'projects.html#' + id);
+    },
     help() {
       print('Commands\n' + Object.keys(commands).join('  '));
       print('↑ ↓ for command history · Esc to close');
@@ -60,7 +103,7 @@
     },
     contact() {
       const email = document.querySelector('footer a[href^="mailto:"]');
-      link(email.textContent, email.href);
+      link(email.textContent.trim(), email.href);
       link('Send a message', 'contact.html');
     },
     github: () => link('GitHub', document.querySelector('footer [aria-label="GitHub"]').href),
@@ -70,20 +113,37 @@
     exit: () => dialog.close()
   };
 
+  const replies = {
+    help: 'Type a command below. Use ↑ to bring back the last one.',
+    projects: 'Open a project card for details and a tip from me.',
+    contact: 'Prefer WhatsApp? Try the paper plane on the contact page.',
+    services: 'Tell Harsh which task takes up most of your time.',
+    resume: 'That’s Harsh’s résumé. Mine is mostly bug reports.',
+    clear: greeting
+  };
+
   function run(value) {
     const command = value.trim().toLowerCase();
     if (!command) return;
     history.push(command);
     cursor = history.length;
     print('~ $ ' + command, 'command');
-    if (Object.hasOwn(commands, command)) commands[command]();
-    else print('Unknown command. Type help to see the list.');
+    if (Object.hasOwn(commands, command)) {
+      if (!['bug', 'surprise'].includes(command)) {
+        guideText.textContent = replies[command] || 'Try “surprise” for a project pick.';
+      }
+      commands[command]();
+    } else {
+      const match = Object.keys(commands).find(key => key.startsWith(command.slice(0, 3)));
+      guideText.textContent = match ? 'Did you mean “' + match + '”?' : 'I’m a bug, not a shell. Try “help”.';
+      print('Unknown command. Type help to see the list.');
+    }
     input.value = '';
     if (dialog.open) input.focus({ preventScroll: true });
     viewport.scrollTop = viewport.scrollHeight;
   }
   print('Welcome to Harsh’s terminal. Type help or pick a shortcut.');
-  for (const command of ['help', 'projects', 'skills', 'resume', 'contact']) {
+  for (const command of ['bug', 'surprise', 'help', 'projects', 'skills', 'resume', 'contact']) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = command;

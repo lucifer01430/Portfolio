@@ -141,7 +141,7 @@
       </section>
       <section class="container collection" aria-label="Development services">
         <div class="services-grid">
-          <article class="service">
+          <article class="service" data-bug-tip="Start with one task your users need to finish.">
             <div class="service-top">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#code-xml"></use></svg>
               <span>01</span>
@@ -154,7 +154,7 @@
               <li>REST APIs</li>
             </ul>
           </article>
-          <article class="service">
+          <article class="service" data-bug-tip="GymPulse handles memberships across branches.">
             <div class="service-top">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#layers"></use></svg>
               <span>02</span>
@@ -167,7 +167,7 @@
               <li>Reports</li>
             </ul>
           </article>
-          <article class="service">
+          <article class="service" data-bug-tip="Which pages will you need to edit yourself?">
             <div class="service-top">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#panels-top-left"></use></svg>
               <span>03</span>
@@ -180,7 +180,7 @@
               <li>Responsive layouts</li>
             </ul>
           </article>
-          <article class="service">
+          <article class="service" data-bug-tip="Show Harsh the task you repeat every morning.">
             <div class="service-top">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#workflow"></use></svg>
               <span>04</span>
@@ -193,7 +193,7 @@
               <li>API sync</li>
             </ul>
           </article>
-          <article class="service">
+          <article class="service" data-bug-tip="Think through the first order, from cart to delivery.">
             <div class="service-top">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#shopping-bag"></use></svg>
               <span>05</span>
@@ -206,7 +206,7 @@
               <li>Accounts</li>
             </ul>
           </article>
-          <article class="service">
+          <article class="service" data-bug-tip="One payment or a subscription? Mention that first.">
             <div class="service-top">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#credit-card"></use></svg>
               <span>06</span>
@@ -219,7 +219,7 @@
               <li>Subscriptions</li>
             </ul>
           </article>
-          <article class="service">
+          <article class="service" data-bug-tip="Pick one action you want visitors to take.">
             <div class="service-top">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#monitor-smartphone"></use></svg>
               <span>07</span>
@@ -232,7 +232,7 @@
               <li>SEO</li>
             </ul>
           </article>
-          <article class="service">
+          <article class="service" data-bug-tip="List the tools your app needs to talk to.">
             <div class="service-top">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#database"></use></svg>
               <span>08</span>
@@ -246,7 +246,7 @@
               <li>PostgreSQL</li>
             </ul>
           </article>
-          <article class="service">
+          <article class="service" data-bug-tip="Moving a site? Mention the current host.">
             <div class="service-top">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#server"></use></svg>
               <span>09</span>
@@ -260,7 +260,7 @@
               <li>SSL</li>
             </ul>
           </article>
-          <article class="service">
+          <article class="service" data-bug-tip="Start with your slowest page. I’ll wait.">
             <div class="service-top">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#search"></use></svg>
               <span>10</span>
@@ -273,7 +273,7 @@
               <li>Core Web Vitals</li>
             </ul>
           </article>
-          <article class="service">
+          <article class="service" data-bug-tip="Tell Harsh how to reproduce it. Please spare me.">
             <div class="service-top">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#wrench"></use></svg>
               <span>11</span>
@@ -286,7 +286,7 @@
               <li>Updates</li>
             </ul>
           </article>
-          <article class="service">
+          <article class="service" data-bug-tip="Open YouTube below for a sample.">
             <div class="service-top">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#youtube"></use></svg>
               <span>12</span>
@@ -307,28 +307,28 @@
       <section class="band section">
         <div class="container">
           <div class="heading"><h2>Development process</h2></div>
-          <ol class="process">
-            <li>
+          <ol class="process" id="process">
+            <li data-bug-tip="Who’s using it? Start there.">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#search"></use></svg>
               <h3>Discovery</h3>
               <p>Define the problem and who will use the product.</p>
             </li>
-            <li>
+            <li data-bug-tip="Sketch the shortest path to the goal.">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#workflow"></use></svg>
               <h3>Planning</h3>
               <p>Map out the screens, data, and integrations.</p>
             </li>
-            <li>
+            <li data-bug-tip="Build one flow you can test.">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#code-xml"></use></svg>
               <h3>Development</h3>
               <p>Build features in small steps and review them together.</p>
             </li>
-            <li>
+            <li data-bug-tip="This is where I get nervous.">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#check-circle"></use></svg>
               <h3>Testing</h3>
               <p>Check user flows, mobile layouts, and performance.</p>
             </li>
-            <li>
+            <li data-bug-tip="Check the live site on a phone, too.">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#server"></use></svg>
               <h3>Deployment</h3>
               <p>Launch the site and monitor how it runs.</p>
@@ -441,7 +441,7 @@
           <input
             id="terminal-input"
             aria-label="Enter a command"
-            placeholder="Type help for commands"
+            placeholder="Type help"
             autocomplete="off"
             autocapitalize="none"
             spellcheck="false"

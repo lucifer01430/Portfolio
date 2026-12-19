@@ -495,8 +495,7 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   .chat-mascot { width: 100px; }
   #chat-question { font-size: 1.5rem; }
   #chat-question br { display: none; }
-  #chat-dialog:not(.poked) .protest, #chat-dialog.poked .invite { display: none; }
-#chat-note { margin: 6px 0 12px; }
+  #chat-note { margin: 6px 0 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #chat-dialog[open] { animation: chat-arrival .44s cubic-bezier(.2,.8,.25,1); }
@@ -1100,4 +1099,76 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   0%, 100% { transform: scale(.52); opacity: .38; }
   45% { transform: scale(1) rotate(90deg); opacity: 1; }
   75% { transform: scale(.6) rotate(90deg); opacity: .6; }
+}
+
+/* Bug's contextual notes */
+.bug-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font: 500 .91rem/1.45 Geist, system-ui, sans-serif;
+  letter-spacing: -.01em;
+  text-align: left;
+}
+.bug-note svg { flex: none; width: 52px; overflow: visible; }
+.bug-hint {
+  position: fixed;
+  z-index: 9;
+  pointer-events: none;
+  width: max-content;
+  max-width: min(304px, calc(100vw - 24px));
+  padding: 9px 16px 9px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 18px 18px 18px 4px;
+  background: var(--surface);
+  box-shadow: 0 7px 24px rgb(22 13 6 / 14%);
+}
+.bug-hint svg { width: 46px; }
+.bug-disclosure { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .bug-disclosure {
+    display: block;
+    margin-top: 12px;
+    font-size: .91rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .bug-disclosure summary { cursor: pointer; list-style: none; width: fit-content; }
+  .bug-disclosure summary::-webkit-details-marker { display: none; }
+  .bug-disclosure .bug-note { min-height: 44px; color: var(--highlight); gap: 6px; }
+  .bug-disclosure svg { width: 34px; }
+  .bug-disclosure .bug-note::after { content: "+"; font-family: var(--mono); }
+  .bug-disclosure[open] .bug-note::after { content: "−"; }
+}
+.modal-body .bug-note, #contactForm .bug-note, #terminal-modal .bug-note {
+  background: color-mix(in srgb, var(--orange) 7%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--orange) 24%, var(--line));
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.modal-body .bug-note { margin-top: 22px; }
+#contactForm .bug-note { grid-column: 1/-1; min-height: 74px; }
+#contactForm h2 { margin: 0; }
+#terminal-modal .bug-note {
+  margin: 16px 22px 0;
+  min-height: 78px;
+}
+#terminal-modal .bug-note button { display: grid; place-items: center; min-height: 44px; flex: none; }
+#terminal-modal .bug-note svg { width: 62px; }
+#shortcuts button:is(:first-child,:nth-child(2)) { color: var(--highlight); }
+@media (max-width: 650px) {
+  #terminal-modal .bug-note { margin: 12px 12px 0; min-height: 98px; }
+  .bug-note { gap: 8px; font-size: .86rem; }
+  #terminal-modal .bug-note svg, #contactForm .bug-note svg, .modal-body .bug-note svg { width: 43px; }
+  #shortcuts { padding: 12px; gap: 6px; }
+  #terminal-modal .terminal-body { height: min(34dvh, 300px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bug-hint, .bug-disclosure[open] svg, dialog[open] .bug-note svg { animation: bug-arrive .26s ease-out; }
+  .bug-note:hover svg { animation: boop .55s; }
+}
+@keyframes bug-arrive {
+  from { opacity: 0; transform: translateY(7px) rotate(-3deg); }
+  to { opacity: 1; transform: none; }
 }

@@ -174,31 +174,49 @@
               <span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#map-pin"></use></svg> Lucknow, India</span>
             </div>
           </div>
-          <button class="computer" id="openTerminalHero" data-terminal aria-label="Open developer terminal">
-            <img
-              src="assets/img/terminal.webp"
-              srcset="assets/img/terminal-600.webp 600w, assets/img/terminal.webp 1050w"
-              sizes="(max-width: 570px) 63vw, (max-width: 800px) 360px, min(34vw, 428px)"
-              alt=""
-              width="1050"
-              height="840"
-              fetchpriority="high"
-            />
-            <span class="handwriting">
-              Open terminal
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 82 60"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M72 3Q74 26 50 25C21 22 41 1 48 21Q55 43 6 50M17 40 5 50l16 4" />
+          <div class="workstation">
+            <button class="computer" id="openTerminalHero" data-terminal aria-label="Open developer terminal">
+              <span class="computer-art">
+                <img
+                  src="assets/img/terminal.webp"
+                  srcset="assets/img/terminal-600.webp 600w, assets/img/terminal.webp 1050w"
+                  sizes="(max-width: 570px) 63vw, (max-width: 800px) 360px, min(34vw, 428px)"
+                  alt=""
+                  width="1050"
+                  height="840"
+                  fetchpriority="high"
+                />
+                <span class="screen-face" aria-hidden="true">
+                  <svg viewBox="0 0 100 60" fill="currentColor">
+                    <path d="M18 10h10v17H18zm52 0h10v17H70zM29 34h7v7h27v-7h7v7h-7v7H36v-7h-7z"/>
+                  </svg>
+                </span>
+                <span class="handwriting">
+                  Open terminal
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 82 60"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M72 3Q74 26 50 25C21 22 41 1 48 21Q55 43 6 50M17 40 5 50l16 4" />
+                  </svg>
+                </span>
+              </span>
+            </button>
+            <button type="button" disabled class="sidekick" data-reply="You found a bug!" aria-label="Talk to the bug" aria-describedby="bug-line">
+              <svg viewBox="0 0 120 104" aria-hidden="true">
+                <use href="assets/img/bug.svg#bug"></use>
+                <use class="eyes" href="assets/img/bug.svg#eyes"></use>
+                <use class="wink" href="assets/img/bug.svg#wink"></use>
+                <use class="prop" href="assets/img/bug.svg#wave"></use>
               </svg>
-            </span>
-          </button>
+              <span id="bug-line" class="quip" aria-live="polite">Psst…</span>
+            </button>
+          </div>
         </div>
       </section>
       <div class="stack">
@@ -495,7 +513,13 @@
           <p class="eyebrow">Contact</p>
           <h2>Have a project in mind<span class="accent">?</span></h2>
         </div>
-        <svg class="illustration plane" aria-hidden="true"><use href="assets/img/illustrations.svg#plane"></use></svg>
+        <button type="button" disabled class="plane" aria-label="Fly the paper plane">
+          <svg class="illustration" viewBox="0 0 230 100" aria-hidden="true">
+            <use href="assets/img/illustrations.svg#trail"></use>
+            <use class="aircraft" href="assets/img/illustrations.svg#plane"></use>
+          </svg>
+          <span>Cleared for takeoff!</span>
+        </button>
         <a class="btn primary" href="contact.html">
           Get in touch
           <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg>

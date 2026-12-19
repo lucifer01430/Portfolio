@@ -197,3 +197,31 @@
     syncMotion();
   }, { once: true });
 })();
+
+// The drawing is also a button so touch and keyboard users can play along.
+for (const button of document.querySelectorAll('.sidekick, .plane')) {
+  const quote = button.querySelector('.quip');
+  const greeting = quote?.textContent;
+  let timer;
+
+  button.disabled = false;
+  function react() {
+    clearTimeout(timer);
+    // A click after a hover should replay the gesture immediately.
+    if (button.classList.contains('reacting')) {
+      button.classList.remove('reacting');
+      void button.offsetWidth;
+    }
+    button.classList.add('reacting');
+    if (quote) quote.textContent = button.dataset.reply;
+    timer = setTimeout(() => {
+      button.classList.remove('reacting');
+      if (quote) quote.textContent = greeting;
+    }, 2600);
+  }
+
+  button.addEventListener('click', react);
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') react();
+  });
+}

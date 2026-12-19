@@ -108,7 +108,21 @@
               Explore 23 projects, from live SaaS products and websites to frontend prototypes and templates.
             </p>
           </div>
-          <svg class="illustration projects" aria-hidden="true"><use href="assets/img/illustrations.svg#projects"></use></svg>
+          <div class="scene">
+            <svg class="illustration projects" viewBox="0 0 320 220" aria-hidden="true">
+              <use href="assets/img/illustrations.svg#projects"></use>
+              <use class="pointer" href="assets/img/illustrations.svg#pointer"></use>
+            </svg>
+            <button type="button" disabled class="sidekick" data-reply="Wait, wrong branch!" aria-label="Talk to the bug" aria-describedby="bug-line">
+              <svg viewBox="0 0 120 104" aria-hidden="true">
+                <use href="assets/img/bug.svg#bug"></use>
+                <use class="eyes" href="assets/img/bug.svg#eyes"></use>
+                <use class="wink" href="assets/img/bug.svg#wink"></use>
+                <use class="prop" href="assets/img/bug.svg#flag"></use>
+              </svg>
+              <span id="bug-line" class="quip" aria-live="polite">Ready to ship?</span>
+            </button>
+          </div>
         </div>
       </section>
       <section class="container collection" aria-label="Project gallery">
@@ -1142,7 +1156,13 @@
           <p class="eyebrow">Contact</p>
           <h2>Have a project in mind<span class="accent">?</span></h2>
         </div>
-        <svg class="illustration plane" aria-hidden="true"><use href="assets/img/illustrations.svg#plane"></use></svg>
+        <button type="button" disabled class="plane" aria-label="Fly the paper plane">
+          <svg class="illustration" viewBox="0 0 230 100" aria-hidden="true">
+            <use href="assets/img/illustrations.svg#trail"></use>
+            <use class="aircraft" href="assets/img/illustrations.svg#plane"></use>
+          </svg>
+          <span>Ship it!</span>
+        </button>
         <a class="btn primary" href="contact.html">
           Get in touch
           <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg>

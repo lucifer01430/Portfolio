@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- The same little bug turns up with different tools on each page. -->
+  <symbol id="bug" viewBox="0 0 120 104" fill="none" stroke="#201c19" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="58" cy="96" rx="40" ry="4" fill="currentColor" opacity=".14" stroke="none"/>
+    <g stroke="currentColor">
+      <path d="M51 36Q49 13 31 12m32 23Q64 14 76 7M32 58Q15 68 10 53m72 7q15 9 23-12M45 80 39 94H28m39-14 7 14h11"/>
+      <circle cx="30" cy="12" r="3" fill="currentColor"/><circle cx="77" cy="7" r="3" fill="currentColor"/>
+    </g>
+    <path d="M25 61C25 15 81 9 88 53 96 95 25 97 25 61Z" fill="#ff782f"/>
+    <path d="M26 54q-4 33 36 32Q36 77 39 48Z" fill="#262321"/>
+    <path d="M31 58h7m-4 11h6" stroke="#ffb66b" stroke-width="3"/>
+    <path d="M46 33q10-9 20-5" stroke="#ffbf84"/>
+    <circle cx="50" cy="68" r="3" fill="#c24914" stroke="none"/>
+    <path d="M59 69q6 7 12-1"/>
+  </symbol>
+  <symbol id="eyes" viewBox="0 0 120 104" fill="#fff" stroke="#201c19" stroke-width="3">
+    <ellipse cx="55" cy="49" rx="12" ry="15"/><ellipse cx="78" cy="47" rx="11" ry="15"/>
+    <path d="M59 45v7m22-9v7" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="wink" viewBox="0 0 120 104" fill="#fff" stroke="#201c19" stroke-width="3" stroke-linecap="round">
+    <ellipse cx="55" cy="49" rx="13" ry="16"/>
+    <path d="M58 44v8" stroke-width="7"/><path d="m82 40-11 8 12 3" fill="none" stroke-width="4"/>
+  </symbol>
+  <symbol id="coffee" viewBox="0 0 120 104" stroke="#201c19" stroke-width="3" fill="#fff4da" stroke-linejoin="round">
+    <path d="M106 51q17-1 4 12h-5M89 48h21l-2 20H92Z"/><path d="M96 44q4-3 0-7t1-7m7 12q-5-4 0-9" stroke="currentColor" stroke-width="2.4" fill="none"/>
+  </symbol>
+  <symbol id="flag" viewBox="0 0 120 104" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+    <path d="m101 58 8-48"/><path d="m109 10-23 4 20 11Z" fill="#ff782f"/>
+  </symbol>
+  <symbol id="books" viewBox="0 0 120 104" stroke="#201c19" stroke-width="3" stroke-linejoin="round">
+    <path fill="#fff4da" d="M87 42h30v9H87Zm1-18h27v9H88Z"/><path fill="#ff782f" d="M91 33h27v9H91Z"/>
+  </symbol>
+  <symbol id="hat" viewBox="0 0 120 104" stroke="#201c19" stroke-width="3" stroke-linejoin="round" fill="#ffd264">
+    <path d="M32 32C31 3 74-4 81 24l9-1 1 7-64 10-1-7Z"/><path d="m50 13 2 11m7-13 3 11"/>
+  </symbol>
+  <symbol id="clock" viewBox="0 0 120 104" stroke="#201c19" stroke-width="3" stroke-linecap="round">
+    <circle cx="102" cy="36" r="15" fill="#fff4da"/><path d="M102 27v10l6 3" fill="none"/>
+  </symbol>
+  <symbol id="letter" viewBox="0 0 120 104" stroke="#201c19" stroke-width="3" stroke-linejoin="round">
+    <path fill="#fff4da" d="m85 40 30-6 4 22-30 6Z"/><path fill="#ffad76" d="m85 40 17 9 13-15Z"/>
+  </symbol>
+  <symbol id="wave" viewBox="0 0 120 104" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="m98 37-5-9m12 10 5-10m0 15 8-2"/>
+  </symbol>
+</svg>

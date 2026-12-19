@@ -23,6 +23,8 @@
       <circle cx="116" cy="106" r="6" fill="var(--paper)"/>
       <path d="M154 94h55m-55 12h39m-39 12h48M157 144h22" stroke-width="4"/>
     </g>
+  </symbol>
+  <symbol id="pointer" viewBox="0 0 320 220" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <path d="m188 116 54 26-21 6 16 24-12 8-16-25-14 17Z" fill="currentColor" transform="translate(4 5)"/>
     <path d="m188 116 54 26-21 6 16 24-12 8-16-25-14 17Z" fill="var(--orange)"/>
   </symbol>
@@ -34,6 +36,8 @@
     <use href="#tile" fill="var(--surface)"/>
     <use href="#tile" y="-19" fill="currentColor"/>
     <use href="#tile" y="-29" fill="var(--orange)"/>
+  </symbol>
+  <symbol id="lid" viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <use href="#tile" y="-49" fill="currentColor"/>
     <use href="#tile" y="-59" fill="var(--surface)"/>
     <path d="m139 58-21 13 21 12m42-25 21 13-21 12m-12-32-18 39" stroke-width="5"/>
@@ -52,6 +56,8 @@
       <rect x="133" y="105" width="30" height="27" rx="5"/>
       <path d="M144 118h8M75 145v12q0 4 5 4h17m1-87h-5m-8 0h-5"/>
     </g>
+  </symbol>
+  <symbol id="badge" viewBox="0 0 320 220" fill="var(--surface)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="227" cy="157" r="37" fill="currentColor"/>
     <circle cx="223" cy="152" r="37"/>
     <circle cx="223" cy="152" r="29" fill="var(--orange)"/>
@@ -72,13 +78,17 @@
         <circle cx="119" cy="149" r="10"/>
       </g>
     </g>
+  </symbol>
+  <symbol id="gear" viewBox="0 0 320 220" fill="var(--surface)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
     <path d="m212 100 18 0 3 12 7 3 11-6 13 13-6 11 3 7 12 3v18l-12 3-3 7 6 11-13 13-11-6-7 3-3 12h-18l-3-12-7-3-11 6-13-13 6-11-3-7-12-3v-18l12-3 3-7-6-11 13-13 11 6 7-3Z" transform="translate(3 -5) rotate(12 221 152)" fill="var(--orange)"/>
     <circle cx="224" cy="147" r="23" fill="currentColor"/>
     <circle cx="226" cy="149" r="17"/>
   </symbol>
 
-  <symbol id="plane" viewBox="0 0 230 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+  <symbol id="trail" viewBox="0 0 230 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
     <path d="M6 67c39 22 97-19 71-33-19-10-30 60 56 34" stroke-dasharray="5 7" stroke-width="2"/>
+  </symbol>
+  <symbol id="plane" viewBox="0 0 230 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
     <g transform="rotate(-8 175 48)">
       <path d="m126 40 94-24-36 72-21-26-17 11 2-19Z" fill="currentColor"/>
       <path d="m123 35 94-24-36 72-21-26-17 11 2-19Z" fill="var(--orange)"/>

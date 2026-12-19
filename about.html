@@ -146,6 +146,15 @@
         </div>
         <figure>
           <img src="assets/img/developer-profile.png" width="1023" height="1023" alt="Harsh Pandey" />
+          <button type="button" disabled class="sidekick" data-reply="He writes the code." aria-label="Talk to the bug" aria-describedby="bug-line">
+            <svg viewBox="0 0 120 104" aria-hidden="true">
+              <use href="assets/img/bug.svg#bug"></use>
+              <use class="eyes" href="assets/img/bug.svg#eyes"></use>
+              <use class="wink" href="assets/img/bug.svg#wink"></use>
+              <use class="prop" href="assets/img/bug.svg#coffee"></use>
+            </svg>
+            <span id="bug-line" class="quip" aria-live="polite">I bring the coffee.</span>
+          </button>
           <figcaption>
             <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#map-pin"></use></svg>
             Lucknow, India
@@ -259,7 +268,13 @@
           <p class="eyebrow">Contact</p>
           <h2>Have a project in mind<span class="accent">?</span></h2>
         </div>
-        <svg class="illustration plane" aria-hidden="true"><use href="assets/img/illustrations.svg#plane"></use></svg>
+        <button type="button" disabled class="plane" aria-label="Fly the paper plane">
+          <svg class="illustration" viewBox="0 0 230 100" aria-hidden="true">
+            <use href="assets/img/illustrations.svg#trail"></use>
+            <use class="aircraft" href="assets/img/illustrations.svg#plane"></use>
+          </svg>
+          <span>No stamps needed!</span>
+        </button>
         <a class="btn primary" href="contact.html">
           Get in touch
           <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg>

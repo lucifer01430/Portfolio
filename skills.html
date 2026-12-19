@@ -117,7 +117,21 @@
               The languages, frameworks, and tools I use to build, deploy, and maintain web applications.
             </p>
           </div>
-          <svg class="illustration skills" aria-hidden="true"><use href="assets/img/illustrations.svg#skills"></use></svg>
+          <div class="scene">
+            <svg class="illustration skills" viewBox="0 0 320 220" aria-hidden="true">
+              <use href="assets/img/illustrations.svg#skills"></use>
+              <use class="lid" href="assets/img/illustrations.svg#lid"></use>
+            </svg>
+            <button type="button" disabled class="sidekick" data-reply="Okay, twelve more." aria-label="Talk to the bug" aria-describedby="bug-line">
+              <svg viewBox="0 0 120 104" aria-hidden="true">
+                <use href="assets/img/bug.svg#bug"></use>
+                <use class="eyes" href="assets/img/bug.svg#eyes"></use>
+                <use class="wink" href="assets/img/bug.svg#wink"></use>
+                <use class="prop" href="assets/img/bug.svg#books"></use>
+              </svg>
+              <span id="bug-line" class="quip" aria-live="polite">One more tutorial…</span>
+            </button>
+          </div>
         </div>
       </section>
       <div class="stack">
@@ -291,7 +305,13 @@
           <p class="eyebrow">Contact</p>
           <h2>Have a project in mind<span class="accent">?</span></h2>
         </div>
-        <svg class="illustration plane" aria-hidden="true"><use href="assets/img/illustrations.svg#plane"></use></svg>
+        <button type="button" disabled class="plane" aria-label="Fly the paper plane">
+          <svg class="illustration" viewBox="0 0 230 100" aria-hidden="true">
+            <use href="assets/img/illustrations.svg#trail"></use>
+            <use class="aircraft" href="assets/img/illustrations.svg#plane"></use>
+          </svg>
+          <span>No pilot.js needed!</span>
+        </button>
         <a class="btn primary" href="contact.html">
           Get in touch
           <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg>

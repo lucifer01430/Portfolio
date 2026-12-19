@@ -189,8 +189,10 @@ img { max-width: 100%; display: block; height: auto; }
 .hero-meta > span { color: var(--muted); display: flex; align-items: center; gap: 7px; font-size: .93rem; }
 .hero-meta > span::before { content: ""; width: 1px; height: 21px; background: var(--rule); margin-right: 16px; }
 .hero-meta > span .icon { width: 17px; }
-.computer { position: relative; width: 82%; justify-self: center; display: block; transform: translateY(8px); }
-.computer img { width: 100%; transition: transform .3s ease; }
+.workstation { position: relative; width: 82%; justify-self: center; display: block; transform: translateY(8px); }
+.computer { position: relative; width: 100%; display: block; }
+.computer-art { display: block; position: relative; }
+.computer img { width: 100%; }
 
 .handwriting {
   position: absolute;
@@ -224,7 +226,8 @@ img { max-width: 100%; display: block; height: auto; }
 .intro .lead, .contact .lead { max-width: 625px; font-size: 1.15rem; }
 .intro .btn { margin-top: 25px; }
 .illustration { display: block; flex: none; height: auto; }
-.intro .illustration { width: min(32%, 340px); aspect-ratio: 320/220; margin-right: 4%; }
+.scene { width: min(32%, 340px); flex: none; margin-right: 4%; }
+.intro .illustration { width: 100%; aspect-ratio: 320/220; }
 .plane { width: clamp(120px, 17vw, 215px); aspect-ratio: 230/100; }
 .crumb { color: var(--highlight); word-spacing: .6em; }
 .crumb a { color: var(--quiet); }
@@ -504,7 +507,7 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   .hero h1 { font-size: clamp(2.76rem,11.8vw,4.8rem); }
   .hero .lead { width: 100%; }
   .hero::before { mask-image: radial-gradient(ellipse 80% 35% at 55% 79%,#000,transparent); }
-  .computer { width: min(70%,360px); }
+  .workstation { width: min(70%,360px); }
   .handwriting { top: -14%; right: -14%; }
   .nav-links { padding-inline: 5%; }
   .stack ul { justify-content: center; flex-wrap: wrap; gap: 18px 28px; max-width: 490px; margin-inline: auto; }
@@ -517,7 +520,7 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   .job { grid-template-columns: 1fr; gap: 14px; padding-block: 28px; }
   .dates { padding-top: 0; }
   .contact-info { padding-top: 0; }
-  .intro .illustration { margin-right: 0; }
+  .scene { margin-right: 0; }
   .cta > div { display: grid; grid-template-columns: 1fr auto; gap: 22px; justify-items: start; }
   .cta .plane { grid-column: 2; grid-row: 1/3; width: 23vw; }
   .intro::before { mask-image: linear-gradient(100deg,transparent 55%,#000); opacity: .42; }
@@ -595,7 +598,7 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   .hero .actions { gap: 7px; }
   .heading { align-items: flex-start; flex-direction: column; }
   .contact-row { font-size: .85rem; }
-  #contactForm .plane { display: none; }
+  #contactForm .plane { width: 20%; }
   .wordmark { font-size: 1.62rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -749,11 +752,10 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   #themeToggle:hover .icon { transform: rotate(20deg); }
   .illustration, .about-intro img, .metrics dd { transition: scale .3s, translate .3s, rotate .3s; }
   .intro .illustration:hover { translate: 0 -4px; rotate: 2deg; }
-  .cta:hover .plane, #contactForm:hover .plane { translate: 5px -4px; rotate: -3deg; }
   .about-intro figure:hover img, .metrics > div:hover dd { scale: 1.035; }
   .service:hover .service-top .icon, .skill-set:hover h2 .icon, .about-list article:hover .icon,
   .process li:hover .icon { transform: translateY(-2px) scale(1.09); }
-  .computer:hover img, .computer:focus-visible img { transform: translateY(-5px) rotate(-1deg); }
+
   .project-card-header :is(img, .wordmark) { transition: transform .35s ease; }
   .project-card:hover :is(img, .wordmark) { transform: scale(1.035); }
   .skill-set:hover { translate: 0 -4px; }
@@ -790,4 +792,201 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
     }
     .nav-links a { padding: 6px; font-size: .9rem; }
   }
+}
+
+/* Handwritten asides from the little bug */
+:is(.sidekick, .plane):disabled { opacity: 1; cursor: default; }
+.sidekick {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font: 620 clamp(1.2rem, 1.6vw, 1.5rem)/1.06 Caveat, cursive;
+  text-align: left;
+}
+.sidekick svg { width: 3.7em; flex: none; overflow: visible; }
+.quip { width: 7.2em; transform: rotate(-5deg); }
+.quip::before {
+  content: "";
+  position: absolute;
+  border-top: 2px solid var(--orange);
+  width: 15px;
+  left: -17px;
+  top: 45%;
+  transform: rotate(-20deg);
+}
+.wink, .reacting .eyes { visibility: hidden; }
+.reacting .wink { visibility: visible; }
+.reacting .quip, .computer:is(:hover,:focus-visible) .handwriting { color: var(--highlight); }
+.scene .sidekick { margin: -10px auto 0; width: 100%; }
+.contact-info .sidekick { margin-top: 25px; }
+.about-intro .sidekick { margin: -38px auto 18px; }
+.workstation .sidekick {
+  position: absolute;
+  bottom: 4%;
+  right: 99%;
+  flex-direction: column-reverse;
+  font-size: clamp(1.12rem, 1.6vw, 1.44rem);
+  width: 4.3em;
+}
+.workstation .quip { text-align: center; width: 5em; }
+.workstation .quip::before { left: 48%; top: calc(100% + 6px); width: 10px; transform: rotate(70deg); }
+.screen-face {
+  position: absolute;
+  inset: 18% 37% 54% 29%;
+  display: grid;
+  place-items: center;
+  rotate: 2deg;
+  background: #0b0a09;
+  box-shadow: 0 0 10px 3px #0b0a09;
+  color: var(--orange);
+  opacity: 0;
+  transition: opacity .14s;
+}
+.screen-face svg { width: 90%; filter: drop-shadow(0 0 4px #ff601f85); }
+.computer:is(:hover, :focus-visible) .screen-face,
+.workstation:has(.reacting) .screen-face { opacity: 1; }
+
+/* Keep a fixed hit area while the paper plane takes off. */
+.plane { display: block; position: relative; min-height: 44px; }
+.plane svg { width: 100%; overflow: visible; }
+.plane span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 95%;
+  opacity: 0;
+  color: var(--highlight);
+  font: 620 clamp(1.05rem, 1.55vw, 1.45rem)/1 Caveat, cursive;
+  letter-spacing: normal;
+  transition: opacity .2s;
+  rotate: -4deg;
+}
+.plane.reacting span { opacity: 1; }
+#contactForm .plane span { top: 84%; font-size: 1.05rem; }
+@media (max-width: 1010px) {
+  .workstation .sidekick { right: 98%; bottom: -2%; font-size: 1rem; }
+  .scene .sidekick { font-size: 1.12rem; }
+}
+@media (max-width: 800px) {
+  .about-intro figure { width: 100%; display: flex; align-items: center; gap: 4%; }
+  .about-intro img { width: min(40%, 190px); }
+  .about-intro .sidekick { margin: 0; }
+  .workstation .sidekick { right: 96%; font-size: clamp(1rem, 4vw, 1.25rem); }
+}
+@media (max-width: 650px) {
+  .intro > div { flex-direction: column; align-items: start; gap: 20px; padding-bottom: 32px; }
+  .scene { width: 100%; }
+  .scene .sidekick { width: auto; margin: 0; justify-content: start; }
+  .scene .quip, .contact-info .quip { width: auto; transform: rotate(-3deg); }
+  .about-intro .sidekick { flex-direction: column; font-size: 1.1rem; }
+  .about-intro .quip { text-align: center; }
+  .about-intro .quip::before { display: none; }
+  .plane span { top: 100%; }
+}
+@media (max-width: 460px) {
+  .workstation { left: 4%; }
+  .handwriting { right: -8%; }
+  .workstation .sidekick { right: 93%; bottom: 12%; }
+  .workstation .sidekick svg { width: 3.1em; }
+  .workstation .quip { width: 4.7em; }
+}
+@media (scripting: none) {
+  .sidekick, .plane { pointer-events: none; }
+}
+
+/* The screen, keyboard and annotation move together. */
+@keyframes float-terminal {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+@keyframes trace-arrow { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
+@keyframes boop {
+  25% { transform: scale(1.05,.92); }
+  55% { transform: translateY(-8px) rotate(-9deg); }
+  80% { transform: rotate(6deg); }
+}
+@keyframes flight {
+  0%, 100% { transform: none; opacity: 1; }
+  15% { transform: translate(-7%,7%) rotate(9deg); }
+  43% { transform: translate(24%,-55%) rotate(-13deg) scale(.58); opacity: 0; }
+  44% { transform: translate(-64%,19%) rotate(24deg) scale(.5); opacity: 0; }
+  70% { transform: translate(-37%,2%) rotate(20deg) scale(.8); opacity: 1; }
+  89% { transform: translate(2%,-5%) rotate(-4deg); }
+}
+@keyframes click-demo {
+  35%, 65% { translate: -10% 11%; }
+  50% { translate: -10% 11%; scale: .8; }
+}
+@keyframes stamp {
+  35% { scale: 1.3; rotate: 16deg; }
+  65% { scale: .9; rotate: -5deg; }
+}
+@keyframes type-dot {
+  30% { translate: 0 -.24em; rotate: -15deg; }
+  55% { translate: 0 0; }
+  72% { translate: 0 -.1em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (scripting: enabled) {
+    .computer-art { animation: float-terminal 4.6s ease-in-out infinite; }
+  }
+  main:has(.stack.paused) .computer-art, .computer:is(:hover,:focus-visible) .computer-art { animation-play-state: paused; }
+  .handwriting path { stroke-dasharray: 200; animation: trace-arrow .9s .4s backwards; }
+  .computer:is(:hover,:focus-visible) .handwriting svg { animation: boop .6s; }
+  .sidekick svg { transform-origin: 50% 92%; }
+  .sidekick.reacting svg { animation: boop .58s ease-out; }
+  .plane .aircraft { transform-origin: 75% 50%; }
+  .plane.reacting .aircraft { animation: flight 1.15s ease-in-out; }
+  .scene .illustration { overflow: visible; }
+  .scene .gear { transform-origin: 70% 66.82%; }
+  .scene .badge { transform-origin: 70% 69%; }
+  .scene .pointer { transform-origin: 59% 53%; }
+  .scene .lid { transition: translate .32s; }
+  .scene:is(:hover,:has(.reacting)) .lid { translate: 0 -8%; }
+  .scene:is(:hover,:has(.reacting)) .pointer { animation: click-demo .85s; }
+  .scene:is(:hover,:has(.reacting)) .badge { animation: stamp .65s; }
+  .scene:is(:hover,:has(.reacting)) .gear { rotate: 135deg; }
+  .scene .gear { transition: rotate 1s cubic-bezier(.2,.7,.2,1); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(h1,h2,.brand) .accent, .heading h2::after { display: inline-block; }
+  :is(h1,h2,.brand):hover .accent, .heading h2:hover::after { animation: type-dot .55s; }
+  .eyebrow::before { transition: transform .24s; }
+  .eyebrow:hover::before { transform: scaleX(1.35); }
+  .brand:hover .icon, .service:hover .service-top .icon, .stack li:hover .icon,
+  .socials a:hover .icon, .contact-row:hover > .icon { animation: boop .5s; }
+  .nav-links a, footer nav a, .filter-btn, #shortcuts button, .tags li, .job > div, .tasks li {
+    transition: color .18s, background-color .18s, border-color .18s, translate .2s;
+  }
+  .nav-links a:hover, .filter-btn:hover, .tags li:hover, #shortcuts button:hover { translate: 0 -2px; }
+  footer nav a:hover, .job:hover > div, .tasks li:hover { translate: 4px 0; }
+  .service-top span::before, .service-top span::after { display: inline-block; opacity: 0; transition: opacity .18s, translate .2s; }
+  .service-top span::before { content: "{"; translate: -8px 0; }
+  .service-top span::after { content: "}"; translate: 8px 0; }
+  .service:hover .service-top span { color: var(--highlight); }
+  .service:hover .service-top span::before, .service:hover .service-top span::after { opacity: 1; translate: 0 0; }
+  :is(.project-card-title button,.about-list h3,.process h3,.skill-set h2,.hero-meta > span) { transition: color .2s; }
+  .project-card:hover .project-card-title button, .about-list article:hover h3,
+  .process li:hover h3, .skill-set:hover h2, .hero-meta > span:hover, .tasks li:hover { color: var(--highlight); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero h1, .heading h2, .cta h2 { position: relative; width: fit-content; }
+  .hero h1::after, .heading h2::before, .cta h2::after {
+    content: "";
+    position: absolute;
+    top: 101%;
+    right: 2%;
+    width: 52%;
+    height: .2em;
+    pointer-events: none;
+    background: var(--orange);
+    clip-path: polygon(0 58%, 32% 22%, 75% 10%, 100% 23%, 94% 33%, 74% 30%, 20% 58%, 69% 49%, 90% 58%, 44% 66%, 7% 88%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .35s ease-out;
+  }
+  .hero h1:hover::after, .heading:hover h2::before, .cta:hover h2::after { transform: scaleX(1); }
 }

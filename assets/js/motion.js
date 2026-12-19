@@ -16,18 +16,28 @@
     const overlay = document.createElement('div');
     overlay.className = 'preloader';
     overlay.setAttribute('aria-hidden', 'true');
-    overlay.textContent = 'HP';
+    overlay.innerHTML = `
+      <div class="boot-logo">
+        <svg viewBox="0 0 120 104">
+          <use href="assets/img/bug.svg#bug"></use>
+          <use href="assets/img/bug.svg#eyes"></use>
+          <use href="assets/img/bug.svg#wave"></use>
+        </svg>
+        <span>HP<span class="accent">.</span></span>
+      </div>`;
     const remove = () => overlay.remove();
     const fade = () => {
+      if (!overlay.isConnected || overlay.classList.contains('done')) return;
       overlay.classList.add('done');
-      // A cached page can load before the first transition has started.
-      setTimeout(remove, 180);
+      setTimeout(remove, 640);
     };
-    overlay.addEventListener('transitionend', remove, { once: true });
+    overlay.addEventListener('animationend', event => {
+      if (event.animationName === 'loader-out') remove();
+    });
     reduced.addEventListener('change', remove, { once: true });
     window.addEventListener('load', fade, { once: true });
     window.addEventListener('pagehide', remove, { once: true });
-    setTimeout(fade, 720);
+    setTimeout(fade, 320);
     setTimeout(remove, 940);
     document.body.prepend(overlay);
   }
@@ -198,30 +208,32 @@
   }, { once: true });
 })();
 
-// The drawing is also a button so touch and keyboard users can play along.
-for (const button of document.querySelectorAll('.sidekick, .plane')) {
-  const quote = button.querySelector('.quip');
+// Planes fly on hover. Activation opens the chat invitation in main.js.
+for (const drawing of document.querySelectorAll('.sidekick, .plane')) {
+  const quote = drawing.querySelector('.quip');
   const greeting = quote?.textContent;
   let timer;
 
-  button.disabled = false;
   function react() {
     clearTimeout(timer);
     // A click after a hover should replay the gesture immediately.
-    if (button.classList.contains('reacting')) {
-      button.classList.remove('reacting');
-      void button.offsetWidth;
+    if (drawing.classList.contains('reacting')) {
+      drawing.classList.remove('reacting');
+      void drawing.offsetWidth;
     }
-    button.classList.add('reacting');
-    if (quote) quote.textContent = button.dataset.reply;
+    drawing.classList.add('reacting');
+    if (quote) quote.textContent = drawing.dataset.reply;
     timer = setTimeout(() => {
-      button.classList.remove('reacting');
+      drawing.classList.remove('reacting');
       if (quote) quote.textContent = greeting;
     }, 2600);
   }
 
-  button.addEventListener('click', react);
-  button.addEventListener('pointerenter', event => {
+  if (quote) {
+    drawing.disabled = false;
+    drawing.addEventListener('click', react);
+  }
+  drawing.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') react();
   });
 }

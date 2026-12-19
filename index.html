@@ -40,6 +40,7 @@
       }
     </script>
     <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/style.css" />
     <script src="assets/js/motion.js" defer></script>
     <script src="assets/js/main.js" defer></script>
@@ -175,6 +176,27 @@
             </div>
           </div>
           <div class="workstation">
+            <svg class="pixel-art" viewBox="0 0 400 320" aria-hidden="true" fill="currentColor">
+              <defs>
+                <path id="pixel-star" d="M-2-10h4v6h2v2h6v4H4v2H2v6h-4V4h-2V2h-6v-4h6v-2h2Z"/>
+                <g id="pixel-heart">
+                  <path d="M-14-13h11v3h6v-3h11v4h4V3h-4v4h-4v4H6v4H2v4h-4v-4h-4v-4h-4V7h-4V3h-4V-9h4Z"/>
+                  <path fill="var(--orange)" d="M-11-10h7v4h8v-4h7v4h4v6h-4v4H7v4H3v4h-6V8h-4V4h-4V0h-4v-6h4Z"/>
+                  <path fill="white" d="M-10-7h5v3h-5z"/>
+                </g>
+              </defs>
+              <g transform="translate(31 69)"><use class="pixel-life" href="#pixel-heart"/></g>
+              <g transform="translate(58 28)"><use class="pixel-glint" href="#pixel-star" fill="var(--orange)"/></g>
+              <g transform="translate(388 125)"><use class="pixel-glint" href="#pixel-star"/></g>
+              <g transform="translate(410 97) scale(.65)"><use class="pixel-glint" href="#pixel-star" fill="var(--orange)"/></g>
+              <g transform="translate(30 158)">
+                <g class="pixel-code">
+                  <path id="bracket" d="M-12-10h5v5h-5v5h-5v5h5v5h5v5h-5v-5h-5V5h-5V0h5v-5h5Z"/>
+                  <use href="#bracket" transform="scale(-1 1)"/>
+                  <path fill="var(--orange)" d="M2-11h4v8H3v10H0v8h-4V6h3v-9h3Z"/>
+                </g>
+              </g>
+            </svg>
             <button class="computer" id="openTerminalHero" data-terminal aria-label="Open developer terminal">
               <span class="computer-art">
                 <img
@@ -513,13 +535,14 @@
           <p class="eyebrow">Contact</p>
           <h2>Have a project in mind<span class="accent">?</span></h2>
         </div>
-        <button type="button" disabled class="plane" aria-label="Fly the paper plane">
+        <a class="plane" href="https://wa.me/919555299718" aria-label="Chat with Harsh on WhatsApp">
           <svg class="illustration" viewBox="0 0 230 100" aria-hidden="true">
             <use href="assets/img/illustrations.svg#trail"></use>
             <use class="aircraft" href="assets/img/illustrations.svg#plane"></use>
           </svg>
+          <svg class="chat-mark" aria-hidden="true"><use href="assets/img/icons.svg#whatsapp"></use></svg>
           <span>Cleared for takeoff!</span>
-        </button>
+        </a>
         <a class="btn primary" href="contact.html">
           Get in touch
           <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg>

@@ -54,6 +54,53 @@ document.addEventListener('keydown', event => {
 });
 matchMedia('(max-width: 1010px)').addEventListener('change', () => setMenu(false));
 
+// The plane remains a direct WhatsApp link without JavaScript.
+function initChat(plane) {
+  const dialog = document.createElement('dialog');
+  dialog.id = 'chat-dialog';
+  dialog.setAttribute('aria-labelledby', 'chat-question');
+  dialog.setAttribute('aria-describedby', 'chat-note');
+  dialog.innerHTML = `
+    <button type="button" class="icon-btn" data-close aria-label="Close chat invitation">
+      <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#x"></use></svg>
+    </button>
+    <svg class="chat-mascot" viewBox="0 0 206 120" aria-hidden="true">
+      <path d="M22 47v12m-6-6h12m145 29v10m-5-5h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M148 21q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12M48 76q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9" fill="var(--orange)"/>
+      <g transform="translate(43 10)">
+        <use href="assets/img/bug.svg#bug" width="120" height="104"></use>
+        <use href="assets/img/bug.svg#wink" width="120" height="104"></use>
+        <use href="assets/img/bug.svg#letter" width="120" height="104"></use>
+      </g>
+    </svg>
+    <h2 id="chat-question">Want to chat <br>with Harsh<span class="accent">?</span></h2>
+    <p id="chat-note">Both buttons open WhatsApp.</p>
+    <div class="chat-actions">
+      <a class="btn secondary">Yes</a>
+      <a class="btn primary">For sure!
+        <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#whatsapp"></use></svg>
+      </a>
+    </div>`;
+  for (const link of dialog.querySelectorAll('a')) {
+    link.href = plane.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.addEventListener('click', () => dialog.close());
+  }
+  document.body.append(dialog);
+  plane.setAttribute('aria-haspopup', 'dialog');
+  plane.addEventListener('click', event => {
+    event.preventDefault();
+    const origin = plane.getBoundingClientRect();
+    dialog.style.setProperty('--flight-x', origin.left + origin.width * .75 - innerWidth / 2 + 'px');
+    dialog.style.setProperty('--flight-y', origin.top + origin.height / 2 - innerHeight / 2 + 'px');
+    dialog.showModal();
+  });
+}
+
+const plane = document.querySelector('.plane');
+if (plane && typeof HTMLDialogElement !== 'undefined') initChat(plane);
+
 for (const dialog of document.querySelectorAll('dialog')) {
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {

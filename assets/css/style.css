@@ -425,7 +425,7 @@ footer nav [download] .icon { display: block; }
 }
 .footer-bottom .icon { width: 18px; height: 18px; }
 
-/* Native project and terminal dialogs */
+/* Native dialogs */
 body:has(dialog[open]) { overflow: hidden; }
 dialog {
   border: 1px solid var(--line);
@@ -439,6 +439,48 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
+#chat-dialog {
+  width: min(92%, 410px);
+  padding: 26px clamp(18px, 5vw, 38px) 34px;
+  text-align: center;
+  background: var(--paper);
+  border-radius: 24px;
+  isolation: isolate;
+}
+#chat-dialog::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(var(--grid) 1px, transparent 1px),
+              linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 25px 25px;
+  mask-image: radial-gradient(ellipse 65% 34% at 50% 16%, #0009, transparent);
+}
+#chat-dialog [data-close] { position: absolute; top: 14px; right: 14px; background: var(--surface); }
+#chat-dialog [data-close]:hover { border-color: var(--highlight); }
+.chat-mascot { display: block; width: min(75%, 210px); margin: 0 auto 10px; }
+#chat-question { font-size: clamp(1.9rem, 7vw, 2.35rem); }
+#chat-note { margin: 12px 0 24px; font-size: .93rem; }
+.chat-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; }
+.chat-actions .btn { padding-inline: 8px; gap: 8px; }
+@media (max-height: 500px) {
+  #chat-dialog { padding-block: 14px; }
+  .chat-mascot { width: 100px; }
+  #chat-question { font-size: 1.5rem; }
+  #chat-question br { display: none; }
+  #chat-note { margin: 6px 0 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #chat-dialog[open] { animation: chat-arrival .44s cubic-bezier(.2,.8,.25,1); }
+  #chat-dialog[open] .chat-mascot { animation: boop .55s .26s; }
+  #chat-dialog[open]::backdrop { animation: chat-dim .25s; }
+}
+@keyframes chat-arrival {
+  from { opacity: 0; transform: translate(var(--flight-x), var(--flight-y)) scale(.15) rotate(-10deg); }
+  75% { opacity: 1; transform: scale(1.035) rotate(1deg); }
+}
+@keyframes chat-dim { from { opacity: 0; } }
 #projectModal [data-close] { position: absolute; top: 20px; right: 20px; }
 .modal-body { padding: clamp(22px,4vw,40px); }
 .modal-body .project-meta { padding-right: 46px; justify-content: flex-start; min-height: 28px; }
@@ -616,23 +658,29 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   place-content: center;
   justify-items: center;
   gap: 14px;
-  font: 730 2.5rem/1 Geist, sans-serif;
+  font: 730 3.25rem/1 Geist, sans-serif;
   letter-spacing: -.06em;
   background: var(--paper);
-  transition: opacity .16s;
   animation: loader-limit .98s step-end forwards;
 }
+.boot-logo { display: flex; align-items: center; gap: 10px; }
+.boot-logo svg { width: 90px; overflow: visible; animation: boot-hop .48s ease-out both; }
 .preloader::after {
   content: "";
-  width: 96px;
-  height: 2px;
-  background: var(--orange);
-  transform-origin: left;
-  animation: loader-progress .75s ease-out both;
+  width: 182px;
+  height: 3px;
+  border-radius: 4px;
+  background: linear-gradient(var(--orange) 0 0) left / 100% 100% no-repeat var(--line);
+  animation: loader-progress .46s ease-out;
 }
-.preloader.done { opacity: 0; }
-.preloader.done::after { animation: none; }
-@keyframes loader-progress { from { transform: scaleX(.04); } to { transform: scaleX(1); } }
+.preloader.done { animation: loader-limit .98s step-end forwards, loader-out .6s forwards; }
+@keyframes boot-hop {
+  from { transform: translate(-34px, 0) rotate(-16deg); }
+  40% { transform: translate(-14px, -18px) rotate(8deg); }
+  75% { transform: translateY(4px) scale(1.06,.93); }
+}
+@keyframes loader-progress { from { background-size: 4% 100%; } }
+@keyframes loader-out { 55% { opacity: .98; } to { opacity: 0; } }
 @keyframes loader-limit { to { visibility: hidden; } }
 
 /* Fixed-size numeric columns keep the labels still while the numbers change. */
@@ -795,7 +843,7 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
 }
 
 /* Handwritten asides from the little bug */
-:is(.sidekick, .plane):disabled { opacity: 1; cursor: default; }
+.sidekick:disabled { opacity: 1; cursor: default; }
 .sidekick {
   display: flex;
   position: relative;
@@ -850,7 +898,20 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
 
 /* Keep a fixed hit area while the paper plane takes off. */
 .plane { display: block; position: relative; min-height: 44px; }
-.plane svg { width: 100%; overflow: visible; }
+.plane .illustration { width: 100%; overflow: visible; }
+.chat-mark {
+  position: absolute;
+  right: -2%;
+  bottom: 2%;
+  width: clamp(24px, 18%, 34px);
+  aspect-ratio: 1;
+  padding: 4px;
+  color: #fff;
+  background: #13864a;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+}
+#contactForm .chat-mark { width: 22px; padding: 2px; border-color: var(--surface); }
 .plane span {
   position: absolute;
   left: 0;
@@ -893,7 +954,7 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   .workstation .quip { width: 4.7em; }
 }
 @media (scripting: none) {
-  .sidekick, .plane { pointer-events: none; }
+  .sidekick { pointer-events: none; }
 }
 
 /* The screen, keyboard and annotation move together. */
@@ -989,4 +1050,33 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
     transition: transform .35s ease-out;
   }
   .hero h1:hover::after, .heading:hover h2::before, .cta:hover h2::after { transform: scaleX(1); }
+}
+
+/* Little bits of the terminal escape onto the grid. */
+.pixel-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.pixel-glint, .pixel-life, .pixel-code { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .pixel-life { animation: drift-bit 4s ease-in-out infinite; transition: scale .25s; }
+  .pixel-code { animation: drift-bit 5s -2s ease-in-out infinite reverse; }
+  .pixel-glint { animation: twinkle 3s ease-in-out infinite; }
+  .pixel-art > g:nth-of-type(3) .pixel-glint { animation-delay: -1s; }
+  .pixel-art > g:nth-of-type(4) .pixel-glint { animation-delay: -2s; }
+  .workstation:has(:is(.computer:hover, .computer:focus-visible, .reacting)) .pixel-life { scale: 1.38; }
+  main:has(.stack.paused) .pixel-art * { animation-play-state: paused; }
+}
+@keyframes drift-bit {
+  0%, 100% { translate: 0 3px; rotate: -6deg; }
+  50% { translate: 3px -9px; rotate: 5deg; }
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(.52); opacity: .38; }
+  45% { transform: scale(1) rotate(90deg); opacity: 1; }
+  75% { transform: scale(.6) rotate(90deg); opacity: .6; }
 }

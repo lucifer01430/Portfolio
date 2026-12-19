@@ -1174,13 +1174,23 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
 }
 
 /* Language control shows the language you can switch to. */
+.nav-tools { --language-width: 98px; }
+@media (scripting: enabled) {
+  /* Reserve the toggle's slot while the deferred language script loads. */
+  .nav-tools:not(:has(.language)) :is(.contact-link, #navHamburger) { order: 2; }
+  .nav-tools:not(:has(.language))::before {
+    content: "";
+    width: var(--language-width);
+    order: 1;
+  }
+}
 .language { position: relative; }
 #languageToggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  width: 98px;
+  width: var(--language-width);
   height: 40px;
   border: 1px solid var(--line);
   border-radius: 9px;
@@ -1198,7 +1208,8 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   .nav-tools { gap: 5px; }
 }
 @media (max-width: 650px) {
-  #languageToggle { width: 76px; font-size: .8rem; height: 36px; }
+  .nav-tools { --language-width: 76px; }
+  #languageToggle { font-size: .8rem; height: 36px; }
   #languageToggle .icon { display: none; }
 }
 @media (max-width: 480px) {
@@ -1210,7 +1221,8 @@ dialog::backdrop { background: #11110f88; backdrop-filter: blur(5px); }
   .contact-link .contact-mail { display: block; width: 18px; height: 18px; }
 }
 @media (max-width: 350px) {
-  #languageToggle { width: 66px; font-size: .74rem; }
+  .nav-tools { --language-width: 66px; }
+  #languageToggle { font-size: .74rem; }
   .nav-inner { gap: 2px; }
   .nav-tools { gap: 1px; }
 }
@@ -1280,9 +1292,11 @@ html[lang="hi-Latn"] .workstation .quip { font-size: .94em; }
     bottom: var(--tabs-space);
     max-height: calc(100dvh - var(--tabs-space) - 12px);
   }
-  .site-nav:has(+ .mobile-tabs) :is(#navHamburger, .contact-link) { display: none; }
-  .site-nav:has(+ .mobile-tabs) #openTerminalNav { display: inline-flex; }
-  .site-nav:has(+ .mobile-tabs) .nav-tools .icon-btn { width: clamp(36px, 11vw, 44px); height: 44px; }
+  @media (scripting: enabled) {
+    .site-nav :is(#navHamburger, .contact-link) { display: none; }
+    .site-nav #openTerminalNav { display: inline-flex; }
+    .site-nav .nav-tools .icon-btn { width: clamp(36px, 11vw, 44px); height: 44px; }
+  }
   .mobile-tabs {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1376,3 +1390,22 @@ html[lang="hi-Latn"] .workstation .quip { font-size: .94em; }
   1.5%, 7% { opacity: 1; transform: rotate(-12deg); }
   4% { opacity: 1; transform: translateY(-3px) rotate(10deg); }
 }
+
+/* GSAP adds these decorations only when motion is enabled. */
+.reading-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--orange);
+  pointer-events: none;
+  transform-origin: left center;
+}
+h1 .accent:has(.signature) { position: relative; }
+.signature {
+  position: absolute;
+  top: calc(50% + .49em);
+  right: 0;
+  width: 2.55em;
+  pointer-events: none;
+}
+.hero h1:has(.signature)::after { content: none; }

@@ -12,9 +12,11 @@
     'page-contact': 'Folding your plane…'
   };
 
+  let loaderStarted = -Infinity;
   function showLoader() {
     if (reduced.matches) return;
 
+    loaderStarted = performance.now();
     const overlay = document.createElement('div');
     overlay.className = 'preloader';
     overlay.setAttribute('aria-hidden', 'true');
@@ -153,7 +155,67 @@
   let projectTotal;
   const revealed = new WeakSet();
 
+  // Draw a small signature under the last few letters. Anchoring to the
+  // punctuation keeps it aligned when a heading wraps or switches language.
+  function introducePage(gsap) {
+    const dot = document.querySelector('main h1 .accent');
+    if (!dot) return;
+    const ink = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    ink.classList.add('signature');
+    ink.setAttribute('viewBox', '0 0 180 16');
+    ink.setAttribute('aria-hidden', 'true');
+    ink.innerHTML = '<path d="M3 12 Q84 -1 177 5 Q108 6 74 13" pathLength="1" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="0"/>';
+    dot.append(ink);
+
+    // Only the artwork moves. Leave all first-screen text and controls readable.
+    const timeline = gsap.timeline({
+      defaults: { ease: 'power3.out', duration: 0.65 },
+      // Return transform ownership to the CSS hover effects after the intro.
+      onComplete() { this.revert(); }
+    });
+    timeline.from(ink.firstChild, { attr: { 'stroke-dashoffset': 1 }, ease: 'power2.inOut' }, 0);
+    // Animate the moving part inside each illustration. Its parent SVG uses
+    // a CSS transform for responsive positioning.
+    const scenes = [
+      ['.computer-art', { scale: 0.95, rotation: -2, y: 10 }],
+      ['.about-intro img', { scale: 0.94, rotation: 3 }],
+      ['.scene .pointer', { x: 42, y: 28 }],
+      ['.scene .lid', { y: -26 }],
+      ['.scene .badge', { scale: 1.35, rotation: -18, svgOrigin: '223 152' }],
+      ['.scene .gear', { rotation: -135, svgOrigin: '224 147', duration: 1 }],
+      ['#contactForm .illustration', { x: -24, y: 12, rotation: 10 }]
+    ];
+    for (const [selector, pose] of scenes) {
+      const art = document.querySelector(selector);
+      if (art && art.getBoundingClientRect().top < innerHeight) {
+        timeline.from(art, { ease: 'back.out(1.5)', ...pose }, 0.1);
+      }
+    }
+    const bug = document.querySelector('.sidekick svg');
+    if (bug) {
+      timeline.to(bug, { y: -10, rotation: -8, duration: 0.2, ease: 'power2.out' }, 0.36)
+        .to(bug, { y: 0, rotation: 0, duration: 0.42, ease: 'bounce.out' }, '>');
+    }
+    return () => ink.remove();
+  }
+
   function animate(gsap, ScrollTrigger) {
+    const progress = document.createElement('span');
+    progress.className = 'reading-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    document.querySelector('.site-nav').append(progress);
+    const page = gsap.context(() => {
+      gsap.fromTo(progress, { scaleX: 0 }, {
+        scaleX: 1, ease: 'none',
+        scrollTrigger: { start: 0, end: 'max', scrub: true }
+      });
+      // Start under the outgoing preloader, even on a slow connection.
+      const delay = Math.max(0, 0.78 - (performance.now() - loaderStarted) / 1000);
+      gsap.delayedCall(delay, () => {
+        if (scrollY < innerHeight / 2) page.add(() => introducePage(gsap));
+      });
+    });
+
     const targets = [...candidates].filter(element =>
       !revealed.has(element) && element.getBoundingClientRect().top >= innerHeight
     );
@@ -162,6 +224,20 @@
     function play(targets, vars) {
       const tween = gsap.from(targets, { ...vars, onComplete: () => active.delete(tween) });
       active.add(tween);
+    }
+
+    function reveal(elements) {
+      if (!elements.length) return;
+      elements.forEach(el => revealed.add(el));
+      play(elements, {
+        opacity: 0, y: 24, duration: 0.5, stagger: 0.065,
+        ease: 'power3.out', clearProps: 'opacity,transform'
+      });
+      const plane = elements.find(el => el.matches('.cta > .container, #contactForm'))?.querySelector('.plane .illustration');
+      if (plane) play(plane, {
+        x: -26, y: 12, rotation: 9, duration: 0.68, delay: 0.1,
+        ease: 'power2.out', clearProps: 'transform'
+      });
     }
 
     // No CSS hiding: make an entrance only when a below-fold element crosses
@@ -174,13 +250,7 @@
         batchMax: 3,
         onEnter(batch) {
           if (reduced.matches) return;
-          const visible = batch.filter(el => !el.hidden && !el.matches(':focus-within'));
-          if (!visible.length) return;
-          visible.forEach(el => revealed.add(el));
-          play(visible, {
-            opacity: 0, y: 24, duration: 0.42, stagger: 0.065,
-            ease: 'power2.out', clearProps: 'opacity,transform'
-          });
+          reveal(batch.filter(el => !revealed.has(el) && !el.hidden && !el.matches(':focus-within')));
         }
       }));
     }
@@ -218,10 +288,41 @@
       }));
     }
 
-    const refresh = () => ScrollTrigger.refresh();
-    document.addEventListener('projects:filtered', refresh);
+    // Filtering changes card positions without a scroll. Animate just the
+    // visible results and finish any previous transition before measuring.
+    function filterResults() {
+      for (const tween of active) {
+        if (tween.targets().some(el => el.matches('.project-card'))) tween.progress(1);
+      }
+      const cards = [...document.querySelectorAll('.projects-grid .project-card:not([hidden])')];
+      const visible = cards.filter(card => {
+        const rect = card.getBoundingClientRect();
+        return rect.top < innerHeight && rect.bottom > 0;
+      });
+      ScrollTrigger.refresh();
+      reveal(visible);
+    }
+
+    function toggleDialog(event) {
+      const dialog = event.target;
+      if (!dialog.matches('#terminal-modal, #projectModal')) return;
+      if (!dialog.open) {
+        gsap.getTweensOf(dialog).forEach(tween => tween.progress(1));
+        return;
+      }
+      play(dialog, {
+        y: 18, scale: 0.98, opacity: 0.5, duration: 0.28,
+        ease: 'power3.out', clearProps: 'opacity,transform'
+      });
+    }
+
+    document.addEventListener('toggle', toggleDialog, true);
+    document.addEventListener('projects:filtered', filterResults);
     return () => {
-      document.removeEventListener('projects:filtered', refresh);
+      document.removeEventListener('toggle', toggleDialog, true);
+      document.removeEventListener('projects:filtered', filterResults);
+      page.revert();
+      progress.remove();
       desktop.removeEventListener('change', parallax);
       background?.scrollTrigger.kill();
       background?.revert();
@@ -246,7 +347,7 @@
   async function syncMotion() {
     stopMotion?.();
     stopMotion = null;
-    if (reduced.matches || (!hero && [...candidates].every(el => revealed.has(el)))) return;
+    if (reduced.matches) return;
     try {
       libraries ??= Promise.all([loadScript('gsap'), loadScript('ScrollTrigger')]);
       await libraries;

@@ -163,6 +163,11 @@
   for (const button of document.querySelectorAll('[data-terminal]')) {
     button.addEventListener('click', () => dialog.showModal());
   }
+  document.addEventListener('bug:guide', () => {
+    if (document.querySelector('dialog[open]')) return;
+    dialog.showModal();
+    run('bug');
+  });
   dialog.addEventListener('click', event => {
     if (event.target.closest('a')) dialog.close();
   });

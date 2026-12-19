@@ -1223,3 +1223,47 @@ html[lang="hi-Latn"] .workstation .quip { font-size: .94em; }
 @media (max-width: 350px) {
   html[lang="hi-Latn"] .hero .actions .icon { display: none; }
 }
+
+/* Bug offers help without covering the page or moving focus. */
+#bug-check-in {
+  position: fixed;
+  z-index: 19;
+  right: clamp(12px, 2vw, 28px);
+  bottom: calc(clamp(12px, 2vw, 28px) + env(safe-area-inset-bottom, 0px));
+  width: min(364px, calc(100% - 24px));
+  max-height: 85dvh;
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 20px 20px 4px 20px;
+  background: radial-gradient(circle at 14% 25%, color-mix(in srgb, var(--orange) 15%, transparent), transparent 105px), var(--surface);
+  box-shadow: 0 12px 54px #15110e24;
+}
+#bug-check-in [data-dismiss] {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  border: none;
+  color: var(--muted);
+}
+#bug-check-in [role="status"] {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  gap: 5px 12px;
+}
+#bug-check-in [role="status"] svg { width: 100%; grid-row: span 2; overflow: visible; }
+#bug-question { font: 650 1.75rem/1.12 Caveat, cursive; letter-spacing: 0; padding-right: 20px; }
+#bug-check-in p { font-size: .91rem; line-height: 1.45; }
+.bug-options { display: flex; gap: 9px; margin-top: 17px; }
+.bug-options .btn { min-height: 44px; flex: auto; padding: 6px 10px; font-size: .88rem; }
+@media (max-width: 380px) {
+  #bug-check-in { padding: 16px; }
+  #bug-check-in [role="status"] { grid-template-columns: 58px 1fr; gap: 4px 8px; }
+  #bug-question { font-size: 1.52rem; }
+  .bug-options .btn { font-size: .81rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #bug-check-in { animation: bug-arrive .3s ease-out; }
+  #bug-check-in [role="status"] svg { animation: boop .55s .2s; }
+}

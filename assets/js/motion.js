@@ -2,6 +2,15 @@
 
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const loaderCaptions = {
+    'page-index': 'Booting Harsh.dev…',
+    'page-about': 'Meet my human!',
+    'page-projects': 'I tested these. Mostly.',
+    'page-skills': 'Stacking skills…',
+    'page-experience': 'Rewinding commits…',
+    'page-services': 'Unpacking my toolbox…',
+    'page-contact': 'Folding your plane…'
+  };
 
   function showLoader() {
     if (reduced.matches) return;
@@ -19,7 +28,9 @@
         </svg>
         <span>HP<span class="accent">.</span></span>
       </div>
-      <span class="boot-caption">Waking up the bug…</span>`;
+      <span class="boot-caption"></span>`;
+    const page = [...document.body.classList].find(name => name.startsWith('page-'));
+    overlay.querySelector('.boot-caption').textContent = loaderCaptions[page] ?? 'Waking up the bug…';
     const remove = () => {
       clearTimeout(timeout);
       reduced.removeEventListener('change', remove);

@@ -5,14 +5,6 @@
 
   function showLoader() {
     if (reduced.matches) return;
-    // Replay on refresh, but don't interrupt navigation between portfolio pages.
-    const navigation = performance.getEntriesByType('navigation')[0];
-    try {
-      if (navigation?.type !== 'reload' && sessionStorage.getItem('hp-intro')) return;
-      sessionStorage.setItem('hp-intro', 'seen');
-    } catch {
-      // Storage is optional. The intro can still play in private browsing.
-    }
 
     const overlay = document.createElement('div');
     overlay.className = 'preloader';
@@ -28,13 +20,18 @@
         <span>HP<span class="accent">.</span></span>
       </div>
       <span class="boot-caption">Waking up the bug…</span>`;
-    const remove = () => overlay.remove();
+    const remove = () => {
+      clearTimeout(timeout);
+      reduced.removeEventListener('change', remove);
+      window.removeEventListener('pagehide', remove);
+      overlay.remove();
+    };
     overlay.addEventListener('animationend', event => {
       if (event.target === overlay) remove();
     });
     reduced.addEventListener('change', remove, { once: true });
     window.addEventListener('pagehide', remove, { once: true });
-    setTimeout(remove, 980);
+    const timeout = setTimeout(remove, 980);
     document.body.prepend(overlay);
   }
 
@@ -123,6 +120,10 @@
   }
 
   showLoader();
+  // Back/forward cache restores skip script initialization.
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) showLoader();
+  });
   const stack = document.querySelector('.stack');
   if (stack) {
     initStack(stack);
